@@ -1,0 +1,44 @@
+name: Frontend validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate HTML and inline JavaScript
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import vm from 'node:vm';
+          const html = fs.readFileSync('index.html', 'utf8');
+          assert.match(html, /<!DOCTYPE html>/i);
+          assert.match(html, /<title>Sodaco Farms<\/title>/);
+          for (const page of ['about','crops','faq','contact']) {
+            assert.ok(html.includes('id="p-' + page + '"'), 'Missing page ' + page);
+            assert.ok(html.includes('href="#' + page + '"'), 'Missing navigation ' + page);
+          }
+          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+          assert.ok(scripts.length > 0, 'Missing scripts');
+          for (const [, source] of scripts) new vm.Script(source);
+          console.log('PASS: HTML entry point, navigation and inline JavaScript syntax');
+          NODE
+      - name: Prepare static website
+        run: |
+          mkdir -p dist
+          cp index.html dist/index.html
+          cmp index.html dist/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sodaco-farms-static
+          path: dist/
