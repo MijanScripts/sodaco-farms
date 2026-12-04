@@ -20,9 +20,14 @@ const fragments=routes.map(route=>{
 });
 const combined=fragments.join('\n');
 const contactHtml=fragments[routes.indexOf('contact')];
-for(const id of ['chat','nm','ct-company','ct-email','ct-phone','ct-country','ct-type','crop','vol','ct-schedule','txt','wa','copy','ct-preview','lang'])assert.ok(contactHtml.includes('id="'+id+'"'),id);
+for(const id of ['chat','nm','ct-company','ct-email','ct-phone','ct-country','ct-type','crop','vol','ct-schedule','txt','wa','copy','ct-preview'])assert.ok(contactHtml.includes('id="'+id+'"'),id);
 assert.doesNotMatch(combined,/\blive\s+chat\b/i);
 assert.doesNotMatch(contactHtml,/href="(?:tel:|mailto:|https?:\/\/wa\.me)/i);
+assert.doesNotMatch(contactHtml,/id="lang"|google_translate_element/);
+assert.match(index,/id="sf-language-trigger"/);
+assert.equal((index.match(/data-language="/g)||[]).length,5);
+assert.doesNotMatch(fs.readFileSync('js/contact.js','utf8'),/translate\.google\.com/);
+for(const name of ['common',...routes,'dynamic']){const {default:dict}=await import('../js/i18n/'+name+'.js');for(const [key,row] of Object.entries(dict)){assert.ok(key&&row.length===4&&row.every(x=>typeof x==='string'&&x.trim()),name+': '+key);}}
 const faqHtml=fragments[routes.indexOf('faq')];
 for(const id of ['fq-search','fq-categories','fq-count','faqs','fq-empty','fq-reset'])assert.ok(faqHtml.includes('id="'+id+'"'),id);
 assert.match(faqHtml,/href="#contact"/);
@@ -48,7 +53,7 @@ for(const name of ['global','home','about','crops','faq','contact','motion']){
   assert.ok(fs.existsSync(path),path);
   assert.ok([...index.matchAll(/href="([^"\n]+)"/g)].some(m=>m[1].split('?')[0]===path),path);
 }
-for(const name of ['main',...routes]){
+for(const name of ['main','language',...routes]){
   const path='js/'+name+'.js';
   const check=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
   assert.equal(check.status,0,check.stderr);

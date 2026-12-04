@@ -124,7 +124,7 @@ export default {
     "Fonnor 的英亩数",
     "Acres à Fonnor",
     "Acres en Fonnor",
-    "فدانًا في فونور"
+    "أكرًا في فونور"
   ],
   "Contract crops": [
     "订单作物",
@@ -142,7 +142,7 @@ export default {
     "辣椒种植英亩数",
     "Acres de piments",
     "Acres de chile",
-    "فدانًا للفلفل الحار"
+    "أكرًا للفلفل الحار"
   ],
   "LIBERIA · WEST AFRICA": [
     "利比里亚 · 西非",
@@ -184,7 +184,7 @@ export default {
     "Sodaco Biogenetics Inc. 以 Sodaco Farms 名义经营位于大角山县 Fonnor 的 5,000 英亩灌溉农场。买家在种植前签订关于数量、等级、价格和交货的包销协议。",
     "Sodaco Biogenetics Inc., sous le nom Sodaco Farms, exploite un domaine irrigué de 5 000 acres à Fonnor, dans le comté de Grand Cape Mount. Les acheteurs signent un contrat d'achat précisant volume, grade, prix et livraison avant la culture.",
     "Sodaco Biogenetics Inc., que opera como Sodaco Farms, gestiona una finca irrigada de 5.000 acres en Fonnor, condado de Grand Cape Mount. Los compradores firman un acuerdo de compra sobre volumen, categoría, precio y entrega antes del cultivo.",
-    "تدير Sodaco Biogenetics Inc. باسم Sodaco Farms مزرعة مروية مساحتها 5,000 فدان في فونور بمقاطعة غراند كيب ماونت. يوقع المشترون عقد شراء يحدد الكمية والدرجة والسعر والتسليم قبل الزراعة."
+    "تدير Sodaco Biogenetics Inc. باسم Sodaco Farms مزرعة مروية مساحتها 5,000 أكر في فونور بمقاطعة غراند كيب ماونت. يوقع المشترون عقد شراء يحدد الكمية والدرجة والسعر والتسليم قبل الزراعة."
   ],
   "We grow, grade and deliver against the contract so buyers receive a dedicated harvest rather than what remains at market.": [
     "我们按合同种植、分级和交付，让买家获得专属收成，而非市场剩余产品。",

@@ -52,7 +52,7 @@ export default {
     "2,000 英亩",
     "2 000 acres",
     "2.000 acres",
-    "2,000 فدان"
+    "2,000 أكر"
   ],
   "Dried whole chili (stem-on or stemless) and fresh chili.": [
     "整颗干辣椒（带柄或去柄）和鲜辣椒。",
@@ -112,7 +112,7 @@ export default {
     "与大豆共用 1,750 英亩轮作区",
     "1 750 acres en rotation avec le soja",
     "1.750 acres en rotación con soja",
-    "1,750 فدانًا بالتناوب مع فول الصويا"
+    "1,750 أكرًا بالتناوب مع فول الصويا"
   ],
   "Grain for feed mills, traders and food processors.": [
     "供饲料厂、贸易商和食品加工商使用的谷物。",
@@ -196,7 +196,7 @@ export default {
     "1,000 英亩",
     "1 000 acres",
     "1.000 acres",
-    "1,000 فدان"
+    "1,000 أكر"
   ],
   "Red or yellow bulbs, grown as a dry-season crop.": [
     "红色或黄色洋葱球茎，作为旱季作物种植。",
@@ -256,7 +256,7 @@ export default {
     "玉米和大豆共用同一 1,750 英亩轮作区，并非各自独立用地。",
     "Le maïs et le soja utilisent la même parcelle de rotation de 1 750 acres, et non deux surfaces distinctes.",
     "El maíz y la soja utilizan el mismo bloque de rotación de 1.750 acres, no superficies separadas.",
-    "تستخدم الذرة وفول الصويا مساحة تناوب واحدة قدرها 1,750 فدانًا وليست مساحتين منفصلتين."
+    "تستخدم الذرة وفول الصويا مساحة تناوب واحدة قدرها 1,750 أكرًا وليست مساحتين منفصلتين."
   ],
   "Estate allocation": [
     "园区用地分配",

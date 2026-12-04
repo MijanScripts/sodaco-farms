@@ -40,7 +40,7 @@ export default {
     "5,000 英亩",
     "5 000 acres",
     "5.000 acres",
-    "5,000 فدان"
+    "5,000 أكر"
   ],
   "Liberia, West Africa": [
     "利比里亚，西非",
@@ -58,7 +58,7 @@ export default {
     "Sodaco Biogenetics Inc. 以 Sodaco Farms 名义经营位于利比里亚大角山县 Fonnor 的 5,000 英亩灌溉农业园区。",
     "Sodaco Biogenetics Inc., sous le nom Sodaco Farms, exploite un domaine agricole irrigué de 5 000 acres à Fonnor, dans le comté de Grand Cape Mount, au Libéria.",
     "Sodaco Biogenetics Inc., que opera como Sodaco Farms, gestiona una finca agrícola irrigada de 5.000 acres en Fonnor, condado de Grand Cape Mount, Liberia.",
-    "تدير Sodaco Biogenetics Inc. باسم Sodaco Farms مزرعة مروية مساحتها 5,000 فدان في فونور بمقاطعة غراند كيب ماونت في ليبيريا."
+    "تدير Sodaco Biogenetics Inc. باسم Sodaco Farms مزرعة مروية مساحتها 5,000 أكر في فونور بمقاطعة غراند كيب ماونت في ليبيريا."
   ],
   "Our approach begins with an offtake agreement. We work with commercial buyers to agree crop varieties, volume, quality, price and delivery schedules before planting.": [
     "我们的模式始于包销协议。我们与商业买家在播种前商定作物品种、数量、质量、价格和交货计划。",
@@ -208,7 +208,7 @@ export default {
     "英亩农业园区",
     "acres de domaine agricole",
     "acres de finca agrícola",
-    "فدان من الأراضي الزراعية"
+    "أكر من الأراضي الزراعية"
   ],
   "Maize and soybean share the same rotation block. The remaining land supports chili, onions and infrastructure.": [
     "玉米和大豆共用同一轮作区。其余土地用于辣椒、洋葱及基础设施。",
@@ -238,7 +238,7 @@ export default {
     "2,000 英亩",
     "2 000 acres",
     "2.000 acres",
-    "2,000 فدان"
+    "2,000 أكر"
   ],
   "Maize & soybean": [
     "玉米和大豆",
@@ -250,13 +250,13 @@ export default {
     "1,750 英亩",
     "1 750 acres",
     "1.750 acres",
-    "1,750 فدان"
+    "1,750 أكر"
   ],
   "1,000 ac": [
     "1,000 英亩",
     "1 000 acres",
     "1.000 acres",
-    "1,000 فدان"
+    "1,000 أكر"
   ],
   "Infrastructure": [
     "基础设施",
@@ -268,7 +268,7 @@ export default {
     "250 英亩",
     "250 acres",
     "250 acres",
-    "250 فدان"
+    "250 أكر"
   ],
   "Dedicated to fresh and dried chili, our main export crop.": [
     "专用于鲜辣椒和干辣椒，即我们的主要出口作物。",
