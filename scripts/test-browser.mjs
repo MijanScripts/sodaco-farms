@@ -142,6 +142,45 @@ async function faqChecks(page){
  await page.locator('.sf-footer a[href="#faq"]').click();await routeVisible(page,'faq');
  await faq.locator('.fq-assistance a[href="#contact"]').click();await routeVisible(page,'contact');
 }
+async function contactChecks(page){
+ const contact=page.locator('#p-contact'),form=contact.locator('#chat');
+ assert.equal(await contact.locator('.ct-region').count(),3);
+ assert.equal(await contact.locator('.ct-channel').count(),3);
+ assert.doesNotMatch(await contact.innerText(),/live chat/i);
+ assert.equal(await contact.locator('.ct-qr').count(),1);
+ const values={'nm':'Example buyer','ct-company':'Example company','ct-email':'buyer@example.invalid','ct-phone':'+000000000','ct-country':'Example country','vol':'100','ct-schedule':'Monthly','txt':'Grade A, mesh bags'};
+ for(const [id,value] of Object.entries(values))await contact.locator('#'+id).fill(value);
+ await contact.locator('#ct-type').selectOption('International export');
+ await contact.locator('#crop').selectOption('Onions');
+ await contact.locator('#wa').click();
+ assert.match(await contact.locator('#msg').innerText(),/nothing has been sent/i);
+ assert.ok(await contact.locator('#ct-prepared').isVisible());
+ const preview=contact.locator('#ct-preview');
+ for(const value of [...Object.values(values),'International export','Onions'])assert.ok((await preview.inputValue()).includes(value),value);
+ await contact.locator('#txt').fill('Revised packing requirements');
+ assert.match(await preview.inputValue(),/Revised packing requirements/);
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('blocked');}}}));
+ await contact.locator('#copy').click();
+ await page.waitForFunction(()=>document.querySelector('#msg').textContent.includes('Automatic copy is unavailable'));
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'ct-preview');
+ await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__copiedEnquiry=value;}}}));
+ await contact.locator('#copy').click();
+ await page.waitForFunction(()=>document.querySelector('#msg').textContent.includes('Enquiry copied'));
+ assert.equal(await page.evaluate(()=>window.__copiedEnquiry),await preview.inputValue());
+ await contact.locator('[data-ct-visit]').click();
+ assert.equal(await contact.locator('#ct-type').inputValue(),'Farm visit');
+ assert.equal(await contact.locator('#ct-company').inputValue(),'Example company');
+ assert.match(await preview.inputValue(),/Farm visit/);
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'ct-enquiry-title');
+ await contact.locator('#lang').selectOption('fr');
+ assert.match(await contact.locator('#ct-language-status').innerText(),/unavailable/);
+ for(const img of await contact.locator('img').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());assert.ok(await img.evaluate(el=>el.naturalWidth>0));}
+ assert.ok(await contact.evaluate(el=>[...el.querySelectorAll('h1,input,select,textarea,.ct-button,.ct-region')].filter(n=>n.getClientRects().length).every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})),'Contact layout exceeds viewport');
+ await contact.locator('.ct-footer-cta a[href="#crops"]').click();await routeVisible(page,'crops');
+ await page.locator('.sf-footer a[href="#contact"]').first().click();await routeVisible(page,'contact');
+ assert.equal(await contact.locator('#ct-company').inputValue(),'Example company');
+ assert.equal(await contact.locator('#ct-type').inputValue(),'Farm visit');
+}
 try{
   const desktop=await setup({width:1440,height:900});
   await desktop.goto(origin+prefix);
@@ -168,13 +207,7 @@ try{
   await faqChecks(desktop);
   await desktop.locator('#nav a[href="#contact"]').click();
   await routeVisible(desktop,'contact');
-  await desktop.locator('#nm').fill('Example company');
-  await desktop.locator('#chat button[type="submit"]').click();
-  assert.match(await desktop.locator('#msg').innerText(),/WhatsApp opens once/);
-  await desktop.locator('#nav a[href="#home"]').click();
-  await desktop.locator('#nav a[href="#contact"]').click();
-  await routeVisible(desktop,'contact');
-  assert.equal(await desktop.locator('#nm').inputValue(),'Example company');
+  await contactChecks(desktop);
   await desktop.goto(origin+prefix+'#about');
   await routeVisible(desktop,'about');
   await aboutChecks(desktop);
@@ -206,6 +239,7 @@ try{
   await mobile.locator('#nav a[href="#faq"]').click();
   await routeVisible(mobile,'faq');
   await faqChecks(mobile);
+  await contactChecks(mobile);
   await mobile.close();
   const motion=await setup({width:1440,height:900},'no-preference');
   await motion.goto(origin+prefix);
