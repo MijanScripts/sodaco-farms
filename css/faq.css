@@ -1,2 +1,107 @@
-/* Sodaco Farms — faq page */
-
+/* SF.6 — Buyer information centre. Page-scoped editorial styling. */
+#p-faq{--fq-green:#123a2b;--fq-deep:#09281e;--fq-muted:var(--sf-muted);--fq-accent:light-dark(#205d3a,#a0d6af)}
+#p-faq [hidden]{display:none!important}
+#p-faq .fq-hero{background:var(--fq-deep);color:white;overflow:hidden}
+#p-faq .fq-hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);max-width:1500px;align-items:stretch}
+#p-faq .fq-hero-copy{padding:clamp(36px,5vw,78px) clamp(24px,5vw,84px);align-self:center}
+#p-faq .fq-breadcrumb{display:flex;gap:12px;align-items:center;font-size:13px;color:#dce8df;margin-bottom:clamp(22px,3vw,38px)}
+#p-faq .fq-breadcrumb a{text-decoration:none}
+#p-faq .fq-breadcrumb a:hover{text-decoration:underline}
+#p-faq .fq-kicker{display:inline-flex;align-items:center;gap:12px;text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.15em;color:var(--fq-accent)}
+#p-faq .fq-kicker::before{content:"";height:1px;width:30px;flex-shrink:0;background:light-dark(#a78a43,#d6b96e)}
+#p-faq .fq-hero .fq-kicker{color:#f5cb66}
+#p-faq .fq-hero h1{font-size:clamp(34px,4.3vw,61px);line-height:1.12;letter-spacing:-.025em;margin:18px 0 22px;max-width:760px;overflow-wrap:anywhere}
+#p-faq .fq-hero p{font-size:clamp(16px,1.35vw,19px);line-height:1.7;color:#d6e6dc;margin:0;max-width:56ch}
+#p-faq .fq-hero-image{position:relative;min-height:300px;isolation:isolate;overflow:hidden}
+#p-faq .fq-hero-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#p-faq .fq-hero-image::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09281e35,transparent 45%);pointer-events:none}
+#p-faq.on .fq-hero-copy{animation:fq-enter .7s ease-out both}
+#p-faq.on .fq-hero-image img{animation:fq-pan 14s ease-out both}
+@keyframes fq-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fq-pan{from{transform:scale(1)}to{transform:scale(1.045)}}
+#p-faq .fq-section{padding:clamp(46px,6vw,86px) max(5vw,20px)}
+#p-faq h2{font-size:clamp(29px,3.7vw,50px);letter-spacing:-.025em;line-height:1.14;margin:15px 0 20px}
+#p-faq .fq-intro{display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:clamp(20px,5vw,65px);margin-bottom:30px}
+#p-faq .fq-intro h2{margin-bottom:0}
+#p-faq .fq-intro p{margin:0;color:var(--fq-muted);line-height:1.75}
+#p-faq .fq-search-area{margin:0 0 38px}
+#p-faq .fq-search-area label{display:block;font-size:13px;font-weight:500;color:var(--fq-muted);margin:0 0 9px}
+#p-faq .fq-search-wrap{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:0 16px;min-height:58px;color:var(--fq-muted);transition:border-color .2s}
+#p-faq .fq-search-wrap:focus-within{border-color:var(--fq-accent);outline:2px solid var(--fq-accent);outline-offset:2px}
+#p-faq .fq-search-wrap svg{flex-shrink:0}
+#p-faq #fq-search{flex:1;width:100%;padding:14px 0;border:0;outline:0;background:transparent;color:var(--ink);font:400 16px/1.5 var(--sf-font);border-radius:0}
+#p-faq #fq-search::-webkit-search-cancel-button{display:none}
+#p-faq #fq-clear{min-height:44px;border:0;background:transparent;color:var(--fq-accent);font:600 13px var(--sf-font);cursor:pointer;white-space:nowrap}
+#p-faq .fq-content-grid{display:grid;grid-template-columns:minmax(205px,.32fr) minmax(0,1fr);gap:clamp(32px,6vw,76px);align-items:start}
+#p-faq .fq-topics{position:sticky;top:120px}
+#p-faq .fq-topics h3{font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:var(--fq-muted);margin:4px 0 16px}
+#p-faq .fq-category-list{display:grid;gap:3px}
+#p-faq .fq-category-list button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;padding:12px 10px 12px 14px;min-height:46px;border:0;border-left:2px solid transparent;background:transparent;color:var(--ink);font:500 15px/1.4 var(--sf-font);cursor:pointer}
+#p-faq .fq-category-list button:hover{background:var(--card)}
+#p-faq .fq-category-list button[aria-pressed=true]{border-left-color:var(--fq-accent);background:var(--sf-cream);color:var(--fq-accent);font-weight:600}
+#p-faq .fq-category-list button small{font-size:12px;font-variant-numeric:tabular-nums;color:var(--fq-muted)}
+#p-faq .fq-side-help{margin-top:32px;padding-top:25px;border-top:1px solid var(--line)}
+#p-faq .fq-side-help p{font-size:14px;color:var(--fq-muted);margin:12px 0}
+#p-faq .fq-text-link{display:inline-flex;align-items:center;gap:12px;border-bottom:1px solid currentColor;padding-bottom:3px;text-decoration:none;font-size:14px;font-weight:600;color:var(--fq-accent)}
+#p-faq .fq-results-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:0 0 17px;border-bottom:1px solid var(--line);font-size:14px;color:var(--fq-muted)}
+#p-faq #fq-active-topic{font-weight:600;color:var(--ink)}
+#p-faq #fq-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+#p-faq .fq-group{margin:27px 0 0}
+#p-faq .fq-group-heading{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--fq-accent);margin:0 0 8px;display:flex;align-items:center;gap:10px}
+#p-faq .fq-group-heading::before{content:"";width:20px;height:1px;background:light-dark(#a78a43,#d6b96e)}
+#p-faq #faqs details{border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;margin:0}
+#p-faq #faqs summary{display:grid;grid-template-columns:minmax(0,1fr) 26px;align-items:center;gap:18px;list-style:none;min-height:62px;padding:19px 0;font-size:clamp(16px,1.45vw,19px);line-height:1.45;font-weight:600}
+#p-faq #faqs summary::-webkit-details-marker{display:none}
+#p-faq #faqs summary::marker{content:""}
+#p-faq #faqs summary:hover,#p-faq #faqs details[open] summary{color:var(--fq-accent)}
+#p-faq .fq-indicator{display:grid;place-items:center;width:26px;height:26px;position:relative;color:var(--fq-accent)}
+#p-faq .fq-indicator::before,#p-faq .fq-indicator::after{content:"";position:absolute;width:13px;height:1.5px;background:currentColor;transition:transform .2s,opacity .2s}
+#p-faq .fq-indicator::after{transform:rotate(90deg)}
+#p-faq details[open] .fq-indicator::after{transform:rotate(0);opacity:0}
+#p-faq #faqs details p{padding:0 40px 20px 0;margin:0;max-width:72ch;color:var(--fq-muted);font-size:16px;line-height:1.8}
+#p-faq #faqs details[open] .fq-answer{animation:fq-answer-in .24s ease-out both}
+@keyframes fq-answer-in{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+#p-faq .fq-empty{padding:45px 0}
+#p-faq .fq-empty h3{font-size:24px}
+#p-faq .fq-empty p{color:var(--fq-muted)}
+#p-faq .fq-button{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;text-decoration:none;min-height:48px;background:var(--fq-green);color:white;border:1px solid var(--fq-green);border-radius:4px;padding:12px 20px;font:600 15px/1.4 var(--sf-font);cursor:pointer;transition:background .2s,transform .2s}
+#p-faq .fq-button:hover{background:#205d3a;transform:translateY(-1px)}
+#p-faq .fq-outline{background:transparent;border-color:var(--fq-accent);color:var(--fq-accent)}
+#p-faq .fq-outline:hover{background:var(--card)}
+#p-faq .fq-assistance{background:var(--sf-cream);padding:clamp(42px,6vw,82px) max(5vw,20px)}
+#p-faq .fq-assistance-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:35px}
+#p-faq .fq-assistance h2{max-width:800px}
+#p-faq .fq-assistance p{color:var(--fq-muted);margin:0;line-height:1.75}
+#p-faq .fq-assistance-actions{display:grid;justify-items:start;gap:18px}
+#p-faq .fq-credit{padding:18px max(5vw,20px);font-size:12px;color:var(--fq-muted)}
+#p-faq .fq-credit p{margin:0;max-width:none}
+@media(max-width:900px){
+ #p-faq .fq-hero-grid{grid-template-columns:1fr}
+ #p-faq .fq-hero-image{min-height:0;aspect-ratio:3.3}
+ #p-faq .fq-hero-image::after{background:linear-gradient(180deg,#09281e30,transparent 55%)}
+ #p-faq .fq-intro,#p-faq .fq-content-grid{grid-template-columns:1fr}
+ #p-faq .fq-intro{gap:14px}
+ #p-faq .fq-topics{position:static}
+ #p-faq .fq-category-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #p-faq .fq-category-list button{border:1px solid var(--line);border-radius:3px;padding:10px 12px;font-size:13px}
+ #p-faq .fq-category-list button[aria-pressed=true]{border-color:var(--fq-accent)}
+ #p-faq .fq-side-help{display:none}
+ #p-faq .fq-assistance-grid{grid-template-columns:1fr;gap:22px}
+}
+@media(max-width:560px){
+ #p-faq .fq-hero-copy{padding:30px 20px 36px}
+ #p-faq .fq-hero h1{font-size:clamp(32px,9vw,45px)}
+ #p-faq .fq-hero-image{aspect-ratio:2.9}
+ #p-faq .fq-search-area{margin-bottom:27px}
+ #p-faq .fq-search-wrap{padding-inline:12px;gap:9px}
+ #p-faq .fq-category-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #p-faq .fq-category-list button{font-size:12px;padding:9px 8px}
+ #p-faq .fq-content-grid{gap:25px}
+ #p-faq #faqs details p{padding-right:15px;font-size:15px}
+ #p-faq #faqs summary{gap:12px;padding:16px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ #p-faq.on .fq-hero-copy,#p-faq.on .fq-hero-image img,#p-faq #faqs details[open] .fq-answer{animation:none}
+ #p-faq .fq-indicator::before,#p-faq .fq-indicator::after,#p-faq .fq-button,#p-faq .fq-search-wrap{transition:none}
+ #p-faq .fq-button:hover{transform:none}
+}

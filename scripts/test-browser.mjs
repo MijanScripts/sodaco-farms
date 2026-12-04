@@ -100,6 +100,48 @@ async function cropsChecks(page){
    if(i<expected.length-1){await page.locator('.sf-footer a[href="#crops"]').first().click();await routeVisible(page,'crops');}
  }
 }
+async function faqChecks(page){
+ const faq=page.locator('#p-faq'),questions=faq.locator('#faqs details'),visible=faq.locator('#faqs details:visible'),search=faq.locator('#fq-search');
+ assert.equal(await questions.count(),11);
+ assert.equal(await visible.count(),11);
+ assert.equal(await faq.locator('#fq-count').innerText(),'11 questions');
+ assert.equal(await faq.locator('[data-fq-category]').count(),6);
+ const counts={contracts:2,production:3,pricing:2,quality:2,delivery:2,all:11};
+ for(const [id,count] of Object.entries(counts)){
+   const filter=faq.locator('[data-fq-category="'+id+'"]');await filter.click();
+   assert.equal(await filter.getAttribute('aria-pressed'),'true');
+   assert.equal(await faq.locator('[data-fq-category][aria-pressed="true"]').count(),1);
+   assert.equal(await visible.count(),count);
+   assert.equal(await faq.locator('#fq-count').innerText(),count+' questions');
+ }
+ await search.fill('  AFLATOXIN  ');
+ assert.equal(await visible.count(),1);assert.match(await visible.first().locator('summary').innerText(),/quality/i);
+ assert.equal(await faq.locator('#fq-count').innerText(),'1 question');
+ await faq.locator('[data-fq-category="pricing"]').click();
+ assert.equal(await visible.count(),0);assert.ok(await faq.locator('#fq-empty').isVisible());
+ await faq.locator('#fq-reset').click();
+ assert.equal(await visible.count(),11);assert.equal(await search.inputValue(),'');
+ assert.equal(await faq.locator('[data-fq-category="all"]').getAttribute('aria-pressed'),'true');
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'fq-search');
+ await search.fill('  floor PRICE ');assert.equal(await visible.count(),1);
+ await faq.locator('#fq-clear').click();assert.equal(await visible.count(),11);
+ await search.fill('zz_no_match_zz');assert.equal(await visible.count(),0);
+ await search.press('Escape');assert.equal(await visible.count(),11);
+ await questions.nth(0).locator('summary').focus();
+ if(await questions.nth(0).getAttribute('open')===null)await page.keyboard.press('Enter');
+ assert.notEqual(await questions.nth(0).getAttribute('open'),null);
+ await questions.nth(1).locator('summary').click();
+ assert.notEqual(await questions.nth(1).getAttribute('open'),null);
+ assert.equal(await questions.nth(0).getAttribute('open'),null);
+ await questions.nth(1).locator('summary').press('Space');
+ assert.equal(await questions.nth(1).getAttribute('open'),null);
+ assert.ok(await faq.evaluate(el=>[...el.querySelectorAll('.fq-hero h1,.fq-search-wrap,.fq-category-list button,#faqs summary,.fq-assistance .fq-button')].every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})),'FAQ layout exceeds viewport');
+ assert.ok(await faq.evaluate(el=>[...el.querySelectorAll('#faqs details')].every(n=>{const s=getComputedStyle(n);return s.backgroundColor==='rgba(0, 0, 0, 0)'&&s.borderTopWidth==='0px';})),'FAQ rows are not borderless');
+ await faq.locator('.fq-hero-image img').evaluate(el=>el.decode());
+ await faq.locator('.fq-assistance a[href="#crops"]').click();await routeVisible(page,'crops');
+ await page.locator('.sf-footer a[href="#faq"]').click();await routeVisible(page,'faq');
+ await faq.locator('.fq-assistance a[href="#contact"]').click();await routeVisible(page,'contact');
+}
 try{
   const desktop=await setup({width:1440,height:900});
   await desktop.goto(origin+prefix);
@@ -123,9 +165,7 @@ try{
   await cropsChecks(desktop);
   await desktop.locator('#nav a[href="#faq"]').click();
   await routeVisible(desktop,'faq');
-  assert.equal(await desktop.locator('#faqs details').count(),11);
-  await desktop.locator('#faqs details').nth(1).locator('summary').click();
-  assert.ok(await desktop.locator('#faqs details').nth(1).getAttribute('open')!==null);
+  await faqChecks(desktop);
   await desktop.locator('#nav a[href="#contact"]').click();
   await routeVisible(desktop,'contact');
   await desktop.locator('#nm').fill('Example company');
@@ -162,6 +202,10 @@ try{
   await mobile.locator('#nav a[href="#crops"]').click();
   await routeVisible(mobile,'crops');
   await cropsChecks(mobile);
+  await mobile.locator('.sf-menu-toggle').click();
+  await mobile.locator('#nav a[href="#faq"]').click();
+  await routeVisible(mobile,'faq');
+  await faqChecks(mobile);
   await mobile.close();
   const motion=await setup({width:1440,height:900},'no-preference');
   await motion.goto(origin+prefix);
