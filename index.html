@@ -107,17 +107,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .sf-menu-toggle{display:none;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;width:46px;height:46px;cursor:pointer;font-size:22px}
 .sf-nav-cta{background:var(--red)!important;color:white!important}
 .sf-hero{position:relative;isolation:isolate;background:var(--sf-deep);color:white;overflow:hidden}
-.sf-slides{position:relative;min-height:clamp(510px,68vh,760px)}
-.sf-slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;overflow:hidden;background:#173e2c}
+.sf-slides{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:clamp(470px,65vh,720px)}
+.sf-slide{position:relative;grid-area:1/1;display:flex;align-items:center;min-width:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;overflow:hidden;background:#173e2c}
 .sf-slide.is-active{opacity:1;visibility:visible;z-index:1}
 .sf-hero-photo{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center;transform:scale(1.02);transition:transform 7s linear}
 .sf-slide.is-active .sf-hero-photo{transform:scale(1.10)}
 .sf-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,27,18,.94) 0%,rgba(7,34,23,.78) 43%,rgba(7,34,23,.24) 100%),linear-gradient(0deg,rgba(5,27,18,.54),transparent 28%)}
-.sf-slide-content{position:relative;width:100%;padding:60px max(5vw,20px) 115px}
+.sf-slide-content{position:relative;width:100%;padding:clamp(42px,6vh,80px) max(5vw,20px) clamp(38px,5vh,68px)}
 .sf-eyebrow,.sf-kicker{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.15em}
 .sf-eyebrow{color:#f5cb66;margin-bottom:22px}
 .sf-eyebrow::before,.sf-kicker::before{content:"";width:30px;height:2px;background:currentColor}
-.sf-slide h1,.sf-slide h2{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(39px,6vw,88px);letter-spacing:-.045em;line-height:1.01;max-width:970px;margin:0 0 24px;color:white;text-wrap:balance}
+.sf-slide h1,.sf-slide h2{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(36px,min(5.8vw,10.5vh),82px);letter-spacing:-.045em;line-height:1.06;max-width:970px;overflow-wrap:anywhere;margin:0 0 24px;color:white;text-wrap:balance}
 .sf-slide p{max-width:600px;color:#e4eee6;font-size:clamp(16px,1.7vw,20px);line-height:1.65;margin-bottom:28px}
 .sf-slide.is-active .sf-slide-content>*{animation:sf-rise .75s both}
 .sf-slide.is-active .sf-slide-content>*:nth-child(2){animation-delay:.12s}
@@ -126,8 +126,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 @keyframes sf-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 .sf-primary{display:inline-flex;align-items:center;gap:24px;justify-content:space-between;background:#c62a1f;color:#fff;text-decoration:none;border-radius:5px;min-height:52px;padding:14px 23px;font-weight:700;transition:background .2s,transform .2s}
 .sf-primary:hover{background:#a32119;transform:translateY(-2px)}
-.sf-carousel-controls{position:absolute;z-index:3;bottom:0;left:0;right:0;background:linear-gradient(0deg,#071f17b3,transparent)}
-.sf-controls-inner{padding:12px max(5vw,20px) 24px;display:flex;align-items:center;gap:18px}
+.sf-carousel-controls{position:relative;z-index:3;background:#09281e}
+.sf-controls-inner{padding:12px max(5vw,20px) 14px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .sf-dots{display:flex;gap:5px}
 .sf-dots button{width:34px;height:38px;border:0;background:none;cursor:pointer;padding:8px 3px}
 .sf-dots span{display:block;background:#ffffff66;height:3px;border-radius:2px;transition:background .3s}
@@ -138,7 +138,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .sf-control-buttons button:hover{background:#ffffff30}
 .sf-progress{height:3px;background:#ffffff24}
 .sf-progress span{display:block;width:0;height:100%;background:#f0b429}
-.sf-photo-note{position:absolute;right:max(5vw,20px);top:16px;z-index:2;font-size:11px;color:#fff;background:#071f17b3;padding:4px 8px;border-radius:3px}
 .sf-stat-band{background:var(--sf-forest);color:#fff;padding:32px max(5vw,20px)}
 .sf-stat-grid{display:grid;grid-template-columns:repeat(4,1fr)}
 .sf-stat{display:grid;gap:6px;padding:12px clamp(12px,2.5vw,36px);border-right:1px solid #ffffff26}
@@ -192,7 +191,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .sf-reveal{transition:opacity .65s ease,transform .65s ease}
 .sf-reveal:focus-within{opacity:1!important;transform:none!important}
 @media(max-width:900px){.sf-header .wrap{flex-wrap:wrap;min-height:64px}.sf-menu-toggle{display:grid;place-items:center;margin-left:auto}.sf-header nav{display:none;width:100%;margin:0;padding-bottom:10px;flex-direction:column;align-items:stretch}.sf-header nav.is-open{display:flex}.sf-header nav a{justify-content:flex-start;flex:none}.sf-stat-grid{grid-template-columns:repeat(2,1fr);gap:22px 0}.sf-stat:nth-child(2){border:0}.sf-stat:nth-child(3){padding-left:0}.sf-intro-grid{grid-template-columns:1fr}.sf-intro-visual{min-height:350px}.sf-crop-grid{grid-template-columns:repeat(2,1fr)}.sf-process-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.sf-header .logo{font-size:19px}.sf-header .logo svg{width:35px;height:35px}.sf-slides{min-height:570px}.sf-slide-content{padding-bottom:112px}.sf-slide h1,.sf-slide h2{font-size:clamp(39px,10vw,54px)}.sf-shade{background:linear-gradient(90deg,#051b12e8,#07221780)}.sf-controls-inner{gap:9px;padding-bottom:18px}.sf-dots button{width:23px}.sf-slide-number{font-size:10px}.sf-control-buttons{gap:5px}.sf-control-buttons button{width:42px;height:42px}.sf-section-head{display:block}.sf-section-head>p{margin-top:16px}.sf-intro-visual{min-height:300px}.sf-crop-grid{gap:10px}.sf-crop-copy{padding:12px}.sf-crop-copy h3{font-size:18px}.sf-process-grid,.sf-location-grid{grid-template-columns:1fr}.sf-stat strong{font-size:36px}.sf-stat>span{font-size:13px}.sf-location-grid>div:last-child{padding:20px}}
+@media(max-width:560px){.sf-header .logo{font-size:19px}.sf-header .logo svg{width:35px;height:35px}.sf-slides{min-height:clamp(430px,62vh,550px)}.sf-slide-content{padding:44px max(5vw,20px) 40px}.sf-slide h1,.sf-slide h2{font-size:clamp(34px,9.4vw,50px)}.sf-shade{background:linear-gradient(90deg,#051b12e8,#07221780)}.sf-controls-inner{gap:9px;padding-bottom:18px}.sf-dots button{width:23px}.sf-slide-number{font-size:10px}.sf-control-buttons{gap:5px}.sf-control-buttons button{width:42px;height:42px}.sf-section-head{display:block}.sf-section-head>p{margin-top:16px}.sf-intro-visual{min-height:300px}.sf-crop-grid{gap:10px}.sf-crop-copy{padding:12px}.sf-crop-copy h3{font-size:18px}.sf-process-grid,.sf-location-grid{grid-template-columns:1fr}.sf-stat strong{font-size:36px}.sf-stat>span{font-size:13px}.sf-location-grid>div:last-child{padding:20px}}
 @media(prefers-reduced-motion:reduce){.sf-slide,.sf-hero-photo,.sf-reveal,.sf-crop-card,.sf-crop-image img,.sf-primary{transition:none!important;animation:none!important;transform:none!important}.sf-slide.is-active .sf-slide-content>*{animation:none!important}.sf-reveal.sf-wait{opacity:1;transform:none}}
 
 
@@ -295,7 +294,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 <img class="sf-hero-photo" data-src="assets/images/chili.webp" alt="" decoding="async" referrerpolicy="no-referrer">
 <div class="sf-shade"></div><div class="sf-slide-content wrap"><span class="sf-eyebrow">International partnerships</span><h2>From the field<br>to your market.</h2><p>Dedicated harvests, structured offtake agreements and quality specifications agreed before planting.</p><a class="sf-primary" href="#contact">Partner with us <span aria-hidden="true">↗</span></a></div></article></div>
 <div class="sf-carousel-controls"><div class="wrap sf-controls-inner"><div class="sf-dots" aria-label="Choose slide"><button type="button" data-goto="0" aria-label="Slide 1" aria-pressed="true"><span></span></button><button type="button" data-goto="1" aria-label="Slide 2" aria-pressed="false"><span></span></button><button type="button" data-goto="2" aria-label="Slide 3" aria-pressed="false"><span></span></button><button type="button" data-goto="3" aria-label="Slide 4" aria-pressed="false"><span></span></button></div><span class="sf-slide-number" aria-live="off">01 / 04</span><div class="sf-control-buttons"><button type="button" data-dir="-1" aria-label="Previous slide">←</button><button type="button" id="sf-pause" aria-label="Pause slideshow" aria-pressed="false">Ⅱ</button><button type="button" data-dir="1" aria-label="Next slide">→</button></div></div><div class="sf-progress" aria-hidden="true"><span></span></div></div>
-<span class="sf-photo-note">Illustrative agricultural photography</span>
 </section>
 <section class="sf-stat-band" aria-label="Sodaco Farms in numbers"><div class="wrap sf-stat-grid">
 <div class="sf-stat sf-reveal"><strong><span data-count="5000">5,000</span></strong><span>Acres in Fonnor</span></div>
