@@ -20,17 +20,17 @@ export function tr(source,vars={}){
 export function initLanguage(){
   const root=document.documentElement,selector=document.getElementById('sf-language'),trigger=document.getElementById('sf-language-trigger'),list=document.getElementById('sf-language-list'),options=[...list.querySelectorAll('[data-language]')],label=document.getElementById('sf-language-code');
   const bindings=[];
-  const skip='[data-no-translate],script,style,textarea,input,#ab-land-detail,#acres,#tl,#tlkey,#cr-selected,#cr-calendar-detail,#faqs,#fq-categories,#fq-active-topic,#fq-count,#msg';
+  const skip='[data-no-translate],script,style,#ab-land-detail,#acres,#tl,#tlkey,#cr-selected,#cr-calendar-detail,#faqs,#fq-categories,#fq-active-topic,#fq-count,#msg';
   // Capture static source text exactly once before dynamic modules render; do not replace DOM or user-entered values.
   document.querySelectorAll('option').forEach(option=>{if(!option.hasAttribute('value'))option.value=option.value;});
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
     const node=walker.currentNode,source=node.nodeValue;
-    if(node.parentElement?.closest(skip)||!Object.hasOwn(catalogue,normalize(source)))continue;
+    if(node.parentElement?.closest(skip+',textarea,input')||!Object.hasOwn(catalogue,normalize(source)))continue;
     bindings.push(()=>{node.nodeValue=locale==='en'?source:source.replace(/\S[\s\S]*\S|\S/,()=>tr(source.trim()));});
   }
   for(const el of document.querySelectorAll('[alt],[aria-label],[placeholder],[aria-roledescription],[title]')){
-    if(el.closest(skip)||el.matches('.sf-menu-toggle,#sf-pause'))continue;
+    if(el.closest('[data-no-translate]')||el.matches('.sf-menu-toggle,#sf-pause'))continue;
     for(const attr of ['alt','aria-label','placeholder','aria-roledescription','title']){
       const source=el.getAttribute(attr);
       if(source&&Object.hasOwn(catalogue,normalize(source)))bindings.push(()=>el.setAttribute(attr,tr(source)));

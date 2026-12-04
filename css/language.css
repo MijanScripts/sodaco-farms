@@ -36,6 +36,12 @@
 }
 @media(max-width:360px){.sf-header .logo small{display:none}#sf-language-trigger svg{display:none}}
 html[dir=rtl] body{letter-spacing:normal}
+html[dir=rtl] .sf-header .logo{direction:ltr}
+html[dir=rtl] .sf-header nav{margin-left:0;margin-inline-start:auto}
+@media(max-width:1280px){html[dir=rtl] .sf-header nav{margin:0}}
+html:not([lang=en]) #p-crops .row,html:not([lang=en]) #p-crops .cr-calendar-axis{min-width:0}
+html:not([lang=en]) #p-crops #tl .lab{overflow-wrap:anywhere;white-space:normal}
+
 html[dir=rtl] h1,html[dir=rtl] h2,html[dir=rtl] h3{letter-spacing:normal}
 html[dir=rtl] .sf-header nav a:not(.sf-nav-cta)::after{left:auto;right:0;transform-origin:right}
 html[dir=rtl] #p-faq .fq-category-list button{text-align:start;border-left:0;border-inline-start:2px solid transparent}

@@ -27,7 +27,15 @@ assert.doesNotMatch(contactHtml,/id="lang"|google_translate_element/);
 assert.match(index,/id="sf-language-trigger"/);
 assert.equal((index.match(/data-language="/g)||[]).length,5);
 assert.doesNotMatch(fs.readFileSync('js/contact.js','utf8'),/translate\.google\.com/);
-for(const name of ['common',...routes,'dynamic']){const {default:dict}=await import('../js/i18n/'+name+'.js');for(const [key,row] of Object.entries(dict)){assert.ok(key&&row.length===4&&row.every(x=>typeof x==='string'&&x.trim()),name+': '+key);}}
+const catalogue=Object.create(null);
+for(const name of ['common',...routes,'dynamic']){const {default:dict}=await import('../js/i18n/'+name+'.js');for(const [key,row] of Object.entries(dict)){assert.ok(key&&row.length===4&&row.every(x=>typeof x==='string'&&x.trim()),name+': '+key);catalogue[key]=row;const vars=s=>[...s.matchAll(/\{(\w+)\}/g)].map(m=>m[1]).sort();for(const value of row)assert.deepEqual(vars(value),vars(key),key);}}
+const intentionallyUntranslated=new Set(['Sodaco Farms','Sodaco Biogenetics Inc.','© 2026 Sodaco Biogenetics Inc.','Cornfield in South Africa2.jpg','— Lotus Head;','CC BY-SA 3.0','Chilli pepper harvesting.jpg','— Pascal Kings;','Center pivot-001.jpg','— NJR ZA;','Capsicum annuum-Red Chilli Pepper 01.jpg','— Sabina Bajracharya;','CC BY-SA 4.0','VegCorn.jpg','Soy bean pods.JPG','— PookieFugglestein;','CC0 1.0','OnionsOnField.jpg','— Bobjgalindo;','WhatsApp','WeChat 微信','Fonnor','English','Français','Español','EN']);
+const normalize=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+for(const html of [index.replace(/<head>[\s\S]*?<\/head>/,'').replace(/<script[\s\S]*?<\/script>/g,''),...fragments]){
+ const keys=[...html.matchAll(/>([^<>]+)</g)].map(m=>normalize(m[1])).concat([...html.matchAll(/(?:alt|aria-label|placeholder|aria-roledescription|data-name|data-detail)="([^"]+)"/g)].map(m=>normalize(m[1])));
+ for(const key of keys.filter(x=>/[a-zA-Z]/.test(x)))assert.ok(Object.hasOwn(catalogue,key)||intentionallyUntranslated.has(key),'Missing static translation: '+key);
+}
+console.log('PASS: complete static catalogue coverage, four translations per key, template variables preserved');
 const faqHtml=fragments[routes.indexOf('faq')];
 for(const id of ['fq-search','fq-categories','fq-count','faqs','fq-empty','fq-reset'])assert.ok(faqHtml.includes('id="'+id+'"'),id);
 assert.match(faqHtml,/href="#contact"/);

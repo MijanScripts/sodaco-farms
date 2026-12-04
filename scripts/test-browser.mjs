@@ -182,12 +182,20 @@ async function contactChecks(page){
 }
 async function languageChecks(page){
  const trigger=page.locator('#sf-language-trigger'),list=page.locator('#sf-language-list');
- async function choose(lang){await trigger.click();await list.locator('[data-language="'+lang+'"]').click();assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');assert.equal(await trigger.getAttribute('aria-expanded'),'false');}
+ async function choose(lang){await trigger.click();assert.ok(await list.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}),'Language dropdown exceeds viewport');await list.locator('[data-language="'+lang+'"]').click();assert.equal(await page.locator('html').getAttribute('lang'),lang);assert.equal(await page.locator('html').getAttribute('dir'),lang==='ar'?'rtl':'ltr');assert.equal(await trigger.getAttribute('aria-expanded'),'false');}
  const headings={en:"Let's cultivate a lasting partnership.",'zh-CN':'携手培育长久合作。',fr:'Cultivons un partenariat durable.',es:'Cultivemos una colaboración duradera.',ar:'لنبنِ شراكة دائمة.'};
+ const placeholders={en:'Your name','zh-CN':'您的姓名',fr:'Votre nom',es:'Su nombre',ar:'اسمك'};
+ const original=await page.evaluate(()=>[...document.querySelectorAll('#p-home h1,#p-about h1,#p-crops h1,#p-faq h1,#p-contact h1')].map(el=>el.textContent));
  await page.locator('#ct-company').fill('Example company');await page.locator('#crop').selectOption('Onions');
  await trigger.focus();await trigger.press('ArrowDown');assert.equal(await trigger.getAttribute('aria-expanded'),'true');await page.keyboard.press('End');assert.equal(await page.evaluate(()=>document.activeElement.dataset.language),'ar');await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.activeElement.id),'sf-language-trigger');
  for(const lang of ['zh-CN','fr','es','ar','en']){
    await choose(lang);assert.equal(await page.locator('#ct-title').innerText(),headings[lang]);
+   assert.equal(await page.locator('#nm').getAttribute('placeholder'),placeholders[lang]);
+   const current=await page.evaluate(()=>[...document.querySelectorAll('#p-home h1,#p-about h1,#p-crops h1,#p-faq h1,#p-contact h1')].map(el=>el.textContent));
+   if(lang==='en')assert.deepEqual(current,original);else assert.ok(current.every((value,i)=>value!==original[i]),'A page heading was not translated');
+   await page.locator('#wa').click();assert.ok((await page.locator('#ct-preview').inputValue()).includes('Example company'));
+   if(lang==='fr'){assert.match(await page.locator('#ct-preview').inputValue(),/Entreprise: Example company/);assert.match(await page.locator('#msg').innerText(),/rien n'a été envoyé/);}
+   if(lang==='ar')assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).direction),'rtl');
    assert.equal(await page.locator('#ct-company').inputValue(),'Example company');assert.equal(await page.locator('#crop').inputValue(),'Onions');
    assert.ok(await trigger.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
    await page.locator('.ct-footer-cta a[href="#faq"]').click();await routeVisible(page,'faq');
