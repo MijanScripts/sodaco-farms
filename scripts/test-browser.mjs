@@ -32,11 +32,24 @@ async function routeVisible(page,route){
   await page.locator('#p-'+route+'.on').waitFor({state:'visible'});
   assert.equal(await page.locator('main > .page.on').count(),1);
   assert.equal(await page.locator('#nav [aria-current="page"]').getAttribute('href'),'#'+route);
+  assert.match(await page.locator('body').evaluate(el=>getComputedStyle(el).fontFamily),/IBM Plex Sans/);
+  assert.match(await page.locator('#p-'+route+' h1').first().evaluate(el=>getComputedStyle(el).fontFamily),/IBM Plex Sans/);
 }
 async function aboutChecks(page){
   const about=page.locator('#p-about');
   assert.equal((await about.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Rooted in agriculture. Driven by commitment.');
   assert.equal(await about.locator('.ab-capability').count(),4);
+  for(const capability of await about.locator('.ab-capability').all()){
+    const layout=await capability.evaluate(el=>{
+      const style=getComputedStyle(el),photo=el.querySelector('.ab-cap-photo').getBoundingClientRect(),copy=el.querySelector('.ab-cap-copy'),text=copy.getBoundingClientRect(),heading=copy.querySelector('h3');
+      const mobile=innerWidth<=900;
+      const order=mobile?photo.bottom<=text.top+1:(el.classList.contains('ab-reverse')?text.right<=photo.left+1:photo.right<=text.left+1);
+      return {transparent:style.backgroundColor==='rgba(0, 0, 0, 0)'&&getComputedStyle(copy).backgroundColor==='rgba(0, 0, 0, 0)',borderless:style.borderTopWidth==='0px',order,fit:photo.left>=-1&&photo.right<=innerWidth+1&&text.left>=-1&&text.right<=innerWidth+1,font:getComputedStyle(heading).fontFamily,weight:getComputedStyle(heading).fontWeight};
+    });
+    assert.ok(layout.transparent&&layout.borderless&&layout.order&&layout.fit,'About editorial layout: '+JSON.stringify(layout));
+    assert.match(layout.font,/IBM Plex Sans/);
+    assert.equal(layout.weight,'600');
+  }
   assert.equal(await about.locator('.ab-values article').count(),4);
   const options=about.locator('.ab-land-option');
   assert.equal(await options.count(),4);
