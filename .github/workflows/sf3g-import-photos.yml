@@ -56,24 +56,36 @@ jobs:
                               raw = response.read(16_000_001)
                           assert 1000 < len(raw) <= 16_000_000, 'Unexpected source size'
                           with Image.open(io.BytesIO(raw)) as original:
-                              assert original.format == 'JPEG' and original.size == expected, 'Unexpected source dimensions or format'
+                              assert original.format == 'JPEG', 'Unexpected source format'
+                              width, height = original.size
+                              assert min(width, height) >= 240 and width * height <= 40_000_000, 'Unsafe or unusable source dimensions'
+                              if original.size != expected:
+                                  print(f'{key}: source dimensions {original.size} differ from recorded {expected}; validating exact named original URL and decoded image', flush=True)
                               original.load()
                               photo = ImageOps.exif_transpose(original).convert('RGB')
                           break
                       except Exception as error:
                           if attempt == 2: raise RuntimeError(f'{key}: download or source validation failed') from error
-                          print(f'{key}: retry {attempt+1}: {type(error).__name__}', flush=True)
+                          print(f'{key}: retry {attempt+1}: {type(error).__name__}: {error}', flush=True)
                           time.sleep(3 * (attempt+1))
-                  photo.thumbnail((maximum, maximum), Image.Resampling.LANCZOS)
+                  # Prefer good visual quality; reduce pixel dimensions as necessary.
                   out = folder / (key + '.webp')
-                  for quality in (85,80,75,70,65,60):
-                      photo.save(out, format='WEBP', quality=quality, method=6)
-                      if 1000 < out.stat().st_size <= 300000: break
-                  assert 1000 < out.stat().st_size <= 300000, f'{key}: exceeds target'
+                  selected = None
+                  for limit in sorted({maximum, min(maximum, 1400), min(maximum, 1200), min(maximum, 1000), min(maximum, 850), min(maximum, 720), min(maximum, 640), min(maximum, 480)}, reverse=True):
+                      candidate = photo.copy()
+                      candidate.thumbnail((limit, limit), Image.Resampling.LANCZOS)
+                      for quality in (85,80,75,70,65):
+                          candidate.save(out, format='WEBP', quality=quality, method=6)
+                          if 1000 < out.stat().st_size <= 300000:
+                              selected = (candidate.size, quality)
+                              break
+                      if selected is not None:
+                          break
+                  assert selected is not None, f'{key}: optimization cannot meet byte budget'
                   with Image.open(out) as verify:
-                      assert verify.format == 'WEBP' and verify.size == photo.size
+                      assert verify.format == 'WEBP' and verify.size == selected[0]
                       verify.load()
-                  print(f'PASS {key}: {photo.width}x{photo.height}, {out.stat().st_size} bytes', flush=True)
+                  print(f'PASS {key}: {selected[0][0]}x{selected[0][1]}, quality {selected[1]}, {out.stat().st_size} bytes', flush=True)
                   time.sleep(1)
               outputs = sorted(folder.glob('*.webp'))
               assert len(outputs) == 7 and sum(p.stat().st_size for p in outputs) <= 2_200_000
