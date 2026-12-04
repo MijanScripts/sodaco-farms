@@ -1,0 +1,106 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import http from 'node:http';
+import {chromium} from 'playwright';
+const root=path.resolve('dist');
+const prefix='/sodaco-farms/';
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg'};
+const server=http.createServer(async(req,res)=>{
+  try{
+    const url=new URL(req.url,'http://127.0.0.1');
+    if(!url.pathname.startsWith(prefix)){res.writeHead(404);res.end();return;}
+    const relative=decodeURIComponent(url.pathname.slice(prefix.length))||'index.html';
+    const file=path.resolve(root,relative);
+    if(!file.startsWith(root+path.sep)){res.writeHead(403);res.end();return;}
+    const body=await fs.readFile(file);
+    res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream'});res.end(body);
+  }catch{res.writeHead(404);res.end();}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const origin='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch();
+const errors=[];
+async function setup(viewport,reducedMotion='reduce'){
+  const page=await browser.newPage({viewport,reducedMotion});
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('response',response=>{if(response.url().startsWith(origin)&&response.status()>=400)errors.push('HTTP '+response.status()+' '+response.url());});
+  await page.route('**/*',route=>route.request().url().startsWith(origin)?route.continue():route.abort());
+  return page;
+}
+async function routeVisible(page,route){
+  await page.locator('#p-'+route+'.on').waitFor({state:'visible'});
+  assert.equal(await page.locator('main > .page.on').count(),1);
+  assert.equal(await page.locator('#nav [aria-current="page"]').getAttribute('href'),'#'+route);
+}
+try{
+  const desktop=await setup({width:1440,height:900});
+  await desktop.goto(origin+prefix);
+  await routeVisible(desktop,'home');
+  assert.equal(await desktop.locator('main > .page').count(),5);
+  for(let i=0;i<4;i++){
+    await desktop.locator('[data-goto="'+i+'"]').click();
+    await desktop.waitForFunction(i=>document.querySelector('.sf-slide.is-active')?.dataset.slide===String(i)&&document.querySelector('.sf-slide.is-active img')?.naturalWidth>0,i);
+    const layout=await desktop.locator('.sf-slide.is-active').evaluate(el=>{
+      const box=el.getBoundingClientRect(),top=el.querySelector('.sf-eyebrow').getBoundingClientRect(),button=el.querySelector('.sf-primary').getBoundingClientRect();
+      return top.top>=box.top-1&&button.bottom<=box.bottom+1;
+    });
+    assert.ok(layout,'Slide content is clipped: '+i);
+  }
+  for(const route of ['about','crops','faq','contact','home']){
+    await desktop.locator('#nav a[href="#'+route+'"]').click();
+    await routeVisible(desktop,route);
+  }
+  await desktop.locator('#nav a[href="#crops"]').click();
+  await routeVisible(desktop,'crops');
+  assert.equal(await desktop.locator('#cropcards .crop').count(),4);
+  assert.equal(await desktop.locator('#acres .acre').count(),4);
+  assert.equal(await desktop.locator('#tl .row').count(),4);
+  await desktop.locator('#nav a[href="#faq"]').click();
+  await routeVisible(desktop,'faq');
+  assert.equal(await desktop.locator('#faqs details').count(),11);
+  await desktop.locator('#faqs details').nth(1).locator('summary').click();
+  assert.ok(await desktop.locator('#faqs details').nth(1).getAttribute('open')!==null);
+  await desktop.locator('#nav a[href="#contact"]').click();
+  await routeVisible(desktop,'contact');
+  await desktop.locator('#nm').fill('Example company');
+  await desktop.locator('#chat button[type="submit"]').click();
+  assert.match(await desktop.locator('#msg').innerText(),/WhatsApp opens once/);
+  await desktop.locator('#nav a[href="#home"]').click();
+  await desktop.locator('#nav a[href="#contact"]').click();
+  await routeVisible(desktop,'contact');
+  assert.equal(await desktop.locator('#nm').inputValue(),'Example company');
+  await desktop.goto(origin+prefix+'#about');
+  await routeVisible(desktop,'about');
+  await desktop.goto(origin+prefix+'#unknown');
+  await routeVisible(desktop,'home');
+  await desktop.close();
+  const mobile=await setup({width:390,height:844});
+  await mobile.goto(origin+prefix+'#home');
+  await routeVisible(mobile,'home');
+  for(let i=0;i<4;i++){
+    await mobile.locator('[data-goto="'+i+'"]').click();
+    await mobile.waitForFunction(i=>document.querySelector('.sf-slide.is-active')?.dataset.slide===String(i)&&document.querySelector('.sf-slide.is-active img')?.naturalWidth>0,i);
+    const layout=await mobile.locator('.sf-slide.is-active').evaluate(el=>{
+      const box=el.getBoundingClientRect(),top=el.querySelector('.sf-eyebrow').getBoundingClientRect(),button=el.querySelector('.sf-primary').getBoundingClientRect();
+      return top.top>=box.top-1&&button.bottom<=box.bottom+1;
+    });
+    assert.ok(layout,'Mobile slide content is clipped: '+i);
+  }
+  await mobile.locator('.sf-menu-toggle').click();
+  await mobile.locator('#nav a[href="#about"]').click();
+  await routeVisible(mobile,'about');
+  assert.equal(await mobile.locator('.sf-menu-toggle').getAttribute('aria-expanded'),'false');
+  await mobile.close();
+  const motion=await setup({width:1440,height:900},'no-preference');
+  await motion.goto(origin+prefix);
+  await routeVisible(motion,'home');
+  await motion.mouse.move(5,5);
+  await motion.waitForFunction(()=>document.querySelector('.sf-slide.is-active')?.dataset.slide==='1',{},{timeout:12000});
+  await motion.close();
+  assert.deepEqual(errors,[]);
+  console.log('PASS: project-subpath browser navigation, slide images and sizing, automatic slideshow, crop data, FAQ, contact state, mobile menu and direct routes');
+}finally{
+  await browser.close();
+  await new Promise(resolve=>server.close(resolve));
+}

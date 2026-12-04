@@ -1,0 +1,53 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
+const routes=['home','about','crops','faq','contact'];
+const index=fs.readFileSync('index.html','utf8');
+assert.match(index,/<!DOCTYPE html>/i);
+assert.match(index,/<title>Sodaco Farms<\/title>/);
+assert.match(index,/class="logo" href="#home"/);
+assert.match(index,/id="page-root"/);
+assert.match(index,/<script type="module" src="js\/main.js"><\/script>/);
+const nav=index.match(/<nav id="nav">([\s\S]*?)<\/nav>/)[1];
+assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m=>m[1]),routes);
+assert.doesNotMatch(index,/<section class="page" id="p-/);
+const fragments=routes.map(route=>{
+  const html=fs.readFileSync('pages/'+route+'.html','utf8');
+  assert.ok(html.startsWith('<section class="page" id="p-'+route+'">'),route);
+  assert.equal((html.match(/<section class="page" id="p-/g)||[]).length,1);
+  assert.doesNotMatch(html,/<script\b/i);
+  return html;
+});
+const combined=fragments.join('\n');
+assert.equal((combined.match(/class="sf-slide(?: is-active)?"/g)||[]).length,4);
+assert.match(combined,/Contract farming · Liberia/);
+assert.doesNotMatch(combined,/class="sf-photo-note"/);
+assert.match(combined,/Illustrative photography &amp; credits/);
+const main=fs.readFileSync('js/main.js','utf8');
+assert.ok(main.includes("if(!pages.includes(h))h='home';"));
+assert.match(main,/Promise\.all\(routes\.map/);
+assert.match(fs.readFileSync('js/home.js','utf8'),/const duration=6500;/);
+for(const name of ['global','home','about','crops','faq','contact','motion']){
+  const path='css/'+name+'.css';
+  assert.ok(fs.existsSync(path),path);
+  assert.ok(index.includes('href="'+path+'"'),path);
+}
+for(const name of ['main',...routes]){
+  const path='js/'+name+'.js';
+  const check=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
+  assert.equal(check.status,0,check.stderr);
+}
+const assets=[...new Set([...combined.matchAll(/(?:src|data-src)="(assets\/images\/[^"]+)"/g)].map(m=>m[1]))].sort();
+assert.deepEqual(assets,['chili','field','harvest','irrigation','maize','onions','soybean'].map(n=>'assets/images/'+n+'.webp'));
+assert.doesNotMatch(combined,/(?:src|data-src)="https:\/\/upload\.wikimedia\.org/);
+let bytes=0;
+for(const path of assets){
+  const img=fs.readFileSync(path);
+  assert.ok(img.length>1000&&img.length<=450000,path);
+  assert.equal(img.toString('ascii',0,4),'RIFF',path);
+  assert.equal(img.toString('ascii',8,12),'WEBP',path);
+  assert.equal(img.readUInt32LE(4)+8,img.length,path);
+  bytes+=img.length;
+}
+assert.ok(bytes<=2200000);
+console.log('PASS: five page fragments, navigation, CSS and JS modules, seven local WebP assets ('+bytes+' bytes)');

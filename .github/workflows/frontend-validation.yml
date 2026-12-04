@@ -10,60 +10,25 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Validate HTML and inline JavaScript
-        run: |
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          import assert from 'node:assert/strict';
-          import vm from 'node:vm';
-          const html = fs.readFileSync('index.html', 'utf8');
-          assert.match(html, /<!DOCTYPE html>/i);
-          assert.match(html, /<title>Sodaco Farms<\/title>/);
-          for (const page of ['home','about','crops','faq','contact']) {
-            assert.ok(html.includes('id="p-' + page + '"'), 'Missing page ' + page);
-            assert.ok(html.includes('href="#' + page + '"'), 'Missing navigation ' + page);
-          }
-          const routes = ['home','about','crops','faq','contact'];
-          const sections = [...html.matchAll(/<section class="page" id="p-([^"]+)">/g)].map(m => m[1]);
-          assert.deepEqual(sections, routes);
-          const nav = html.match(/<nav id="nav">([\s\S]*?)<\/nav>/)[1];
-          assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), routes);
-          assert.match(html, /class="logo" href="#home"/);
-          assert.match(html, /const pages=\['home','about','crops','faq','contact'\]/);
-          assert.ok(html.includes("if(!pages.includes(h))h='home';"), 'Home is not default');
-          assert.ok(html.includes("document.getElementById('p-home').classList.contains('on')"), 'Carousel route guard incorrect');
-          assert.equal((html.match(/class="sf-slide(?: is-active)?"/g) || []).length, 4);
-          const assets = [...new Set([...html.matchAll(/(?:src|data-src)="(assets\/images\/[^"]+)"/g)].map(m=>m[1]))].sort();
-          assert.deepEqual(assets, ['chili','field','harvest','irrigation','maize','onions','soybean'].map(n=>'assets/images/'+n+'.webp'));
-          assert.doesNotMatch(html, /(?:src|data-src)="https:\/\/upload\.wikimedia\.org/);
-          let bytes = 0;
-          for (const path of assets) {
-            const image = fs.readFileSync(path);
-            assert.ok(image.length > 1000 && image.length <= 450000, 'Invalid asset size: '+path);
-            assert.equal(image.toString('ascii',0,4),'RIFF',path);
-            assert.equal(image.toString('ascii',8,12),'WEBP',path);
-            assert.equal(image.readUInt32LE(4)+8,image.length,'Truncated image: '+path);
-            bytes += image.length;
-          }
-          assert.ok(bytes <= 2200000, 'Total photo size exceeds budget');
-          console.log('PASS: seven locally stored WebP assets, total '+bytes+' bytes');
-          const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
-          assert.ok(scripts.length > 0, 'Missing scripts');
-          for (const [, source] of scripts) new vm.Script(source);
-          console.log('PASS: HTML entry point, navigation and inline JavaScript syntax');
-          NODE
+      - name: Validate modular frontend and image integrity
+        run: npm run validate
       - name: Prepare static website
         run: |
-          mkdir -p dist
-          cp index.html dist/index.html
-          cp -R assets dist/assets
+          npm run build
           cmp index.html dist/index.html
-          diff -r assets dist/assets
+          for directory in pages css js assets; do diff -r "$directory" "dist/$directory"; done
+      - name: Install CI-only browser test dependency
+        run: npm install --no-save --no-package-lock playwright@1.57.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser navigation and slideshow smoke test
+        run: npm run test:browser
       - uses: actions/upload-artifact@v4
         with:
           name: sodaco-farms-static
