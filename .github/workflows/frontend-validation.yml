@@ -24,10 +24,20 @@ jobs:
           const html = fs.readFileSync('index.html', 'utf8');
           assert.match(html, /<!DOCTYPE html>/i);
           assert.match(html, /<title>Sodaco Farms<\/title>/);
-          for (const page of ['about','crops','faq','contact']) {
+          for (const page of ['home','about','crops','faq','contact']) {
             assert.ok(html.includes('id="p-' + page + '"'), 'Missing page ' + page);
             assert.ok(html.includes('href="#' + page + '"'), 'Missing navigation ' + page);
           }
+          const routes = ['home','about','crops','faq','contact'];
+          const sections = [...html.matchAll(/<section class="page" id="p-([^"]+)">/g)].map(m => m[1]);
+          assert.deepEqual(sections, routes);
+          const nav = html.match(/<nav id="nav">([\s\S]*?)<\/nav>/)[1];
+          assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), routes);
+          assert.match(html, /class="logo" href="#home"/);
+          assert.match(html, /const pages=\['home','about','crops','faq','contact'\]/);
+          assert.ok(html.includes("if(!pages.includes(h))h='home';"), 'Home is not default');
+          assert.ok(html.includes("document.getElementById('p-home').classList.contains('on')"), 'Carousel route guard incorrect');
+          assert.equal((html.match(/class="sf-slide(?: is-active)?"/g) || []).length, 4);
           const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
           assert.ok(scripts.length > 0, 'Missing scripts');
           for (const [, source] of scripts) new vm.Script(source);
