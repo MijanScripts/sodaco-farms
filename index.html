@@ -95,6 +95,106 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 .page.on{display:block}
 @media(max-width:600px){.acre{grid-template-columns:minmax(0,1fr) 5em}.acre .bar{grid-column:1/-1;grid-row:2}nav{margin-left:0;width:100%}nav a{flex:1;justify-content:center;padding:10px 6px}}
 @media(prefers-reduced-motion:no-preference){.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+
+/* SF.3 — Homepage and shared navigation */
+:root{--sf-forest:#123a2b;--sf-deep:#09281e;--sf-gold:#f0b429;--sf-cream:light-dark(#f7f7ef,#15221b);--sf-muted:light-dark(#56675c,#afc3b5)}
+.sf-header{box-shadow:0 4px 28px #09281e09}
+.sf-header .wrap{min-height:76px;flex-wrap:nowrap;gap:18px}
+.sf-header .logo{flex-shrink:0;letter-spacing:-.025em}
+.sf-header .logo svg{width:42px;height:42px}
+.sf-header nav{align-items:center;gap:4px}
+.sf-header nav a{font-size:15px;padding:10px 15px;border-radius:6px}
+.sf-menu-toggle{display:none;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;width:46px;height:46px;cursor:pointer;font-size:22px}
+.sf-nav-cta{background:var(--red)!important;color:white!important}
+.sf-hero{position:relative;isolation:isolate;background:var(--sf-deep);color:white;overflow:hidden}
+.sf-slides{position:relative;min-height:clamp(510px,68vh,760px)}
+.sf-slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s;overflow:hidden;background:#173e2c}
+.sf-slide.is-active{opacity:1;visibility:visible;z-index:1}
+.sf-hero-photo{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;object-position:center;transform:scale(1.02);transition:transform 7s linear}
+.sf-slide.is-active .sf-hero-photo{transform:scale(1.10)}
+.sf-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,27,18,.94) 0%,rgba(7,34,23,.78) 43%,rgba(7,34,23,.24) 100%),linear-gradient(0deg,rgba(5,27,18,.54),transparent 28%)}
+.sf-slide-content{position:relative;width:100%;padding:60px max(5vw,20px) 115px}
+.sf-eyebrow,.sf-kicker{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.15em}
+.sf-eyebrow{color:#f5cb66;margin-bottom:22px}
+.sf-eyebrow::before,.sf-kicker::before{content:"";width:30px;height:2px;background:currentColor}
+.sf-slide h1,.sf-slide h2{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:clamp(39px,6vw,88px);letter-spacing:-.045em;line-height:1.01;max-width:970px;margin:0 0 24px;color:white;text-wrap:balance}
+.sf-slide p{max-width:600px;color:#e4eee6;font-size:clamp(16px,1.7vw,20px);line-height:1.65;margin-bottom:28px}
+.sf-slide.is-active .sf-slide-content>*{animation:sf-rise .75s both}
+.sf-slide.is-active .sf-slide-content>*:nth-child(2){animation-delay:.12s}
+.sf-slide.is-active .sf-slide-content>*:nth-child(3){animation-delay:.2s}
+.sf-slide.is-active .sf-slide-content>*:nth-child(4){animation-delay:.28s}
+@keyframes sf-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.sf-primary{display:inline-flex;align-items:center;gap:24px;justify-content:space-between;background:#c62a1f;color:#fff;text-decoration:none;border-radius:5px;min-height:52px;padding:14px 23px;font-weight:700;transition:background .2s,transform .2s}
+.sf-primary:hover{background:#a32119;transform:translateY(-2px)}
+.sf-carousel-controls{position:absolute;z-index:3;bottom:0;left:0;right:0;background:linear-gradient(0deg,#071f17b3,transparent)}
+.sf-controls-inner{padding:12px max(5vw,20px) 24px;display:flex;align-items:center;gap:18px}
+.sf-dots{display:flex;gap:5px}
+.sf-dots button{width:34px;height:38px;border:0;background:none;cursor:pointer;padding:8px 3px}
+.sf-dots span{display:block;background:#ffffff66;height:3px;border-radius:2px;transition:background .3s}
+.sf-dots button[aria-pressed=true] span{background:#f0b429}
+.sf-slide-number{font-size:12px;letter-spacing:.12em;color:#e5eee6;font-variant-numeric:tabular-nums}
+.sf-control-buttons{margin-left:auto;display:flex;gap:8px}
+.sf-control-buttons button{background:#ffffff12;color:#fff;border:1px solid #ffffff60;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;transition:background .2s}
+.sf-control-buttons button:hover{background:#ffffff30}
+.sf-progress{height:3px;background:#ffffff24}
+.sf-progress span{display:block;width:0;height:100%;background:#f0b429}
+.sf-photo-note{position:absolute;right:max(5vw,20px);top:16px;z-index:2;font-size:11px;color:#fff;background:#071f17b3;padding:4px 8px;border-radius:3px}
+.sf-stat-band{background:var(--sf-forest);color:#fff;padding:32px max(5vw,20px)}
+.sf-stat-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.sf-stat{display:grid;gap:6px;padding:12px clamp(12px,2.5vw,36px);border-right:1px solid #ffffff26}
+.sf-stat:first-child{padding-left:0}.sf-stat:last-child{border:0}
+.sf-stat strong{font-family:Archivo,Inter,sans-serif;font-size:clamp(32px,4vw,55px);letter-spacing:-.045em;font-weight:800;color:#f5cb66;font-variant-numeric:tabular-nums;line-height:1}
+.sf-stat>span{font-size:14px;color:#d6e6dc}
+.sf-section{padding:clamp(52px,7.2vw,112px) max(5vw,20px)}
+.sf-section h2{font-size:clamp(34px,4vw,59px);line-height:1.04;letter-spacing:-.04em;margin:16px 0 24px}
+.sf-section p{color:var(--sf-muted);font-size:16px;line-height:1.75}
+.sf-kicker{color:light-dark(#2f7d4f,#91c6a3)}
+.sf-intro-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(28px,6vw,92px);align-items:center}
+.sf-intro-visual{position:relative;min-height:420px;overflow:hidden;border-radius:8px;background:#214d34}
+.sf-intro-visual img{position:absolute;width:100%;height:100%;object-fit:cover}
+.sf-location-tag{position:absolute;left:22px;bottom:22px;right:22px;max-width:340px;background:#09281eec;color:white;padding:20px;border-left:3px solid #f0b429;display:grid;gap:6px}
+.sf-location-tag span{font-size:11px;letter-spacing:.12em;color:#f5cb66}
+.sf-location-tag strong{font-size:18px}
+.sf-intro-content .sf-lead{font-weight:700;color:var(--ink);font-size:19px}
+.sf-text-link{display:inline-flex;gap:24px;align-items:center;font-weight:700;text-decoration:none;color:light-dark(#205d3a,#a0d6af);border-bottom:1px solid currentColor;padding-bottom:5px}
+.sf-crop-section{background:var(--sf-cream)}
+.sf-section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:36px}
+.sf-section-head h2{margin-bottom:0}
+.sf-section-head>p{max-width:350px;margin:0 0 4px}
+.sf-crop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.sf-crop-card{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.sf-crop-card:hover{transform:translateY(-5px);box-shadow:0 15px 36px #09281e14}
+.sf-crop-image{position:relative;aspect-ratio:4/3;background:#214d34;overflow:hidden}
+.sf-crop-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.sf-crop-card:hover img{transform:scale(1.07)}
+.sf-crop-image>span{position:absolute;left:12px;top:12px;background:#09281edb;color:white;border-radius:4px;padding:3px 9px;font-size:12px}
+.sf-crop-copy{padding:18px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sf-crop-copy h3{font-size:21px;margin:0 0 6px}
+.sf-crop-copy p{font-size:13px;line-height:1.5;margin:0}
+.sf-arrow{color:light-dark(#2f7d4f,#a0d6af);font-size:24px}
+.sf-process-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sf-process-grid li{padding:26px;border:1px solid var(--line);border-radius:8px;position:relative;background:var(--card);overflow:hidden;transition-delay:var(--delay,0ms)}
+.sf-process-grid li:nth-child(3){border-color:var(--red)}
+.sf-step-num{display:block;font-family:Archivo,Inter,sans-serif;font-weight:800;color:light-dark(#2f7d4f,#91c6a3);font-size:29px;margin-bottom:16px}
+.sf-process-grid li:nth-child(3) .sf-step-num{color:light-dark(#c62a1f,#f18a80)}
+.sf-process-grid h3{font-size:20px;margin-bottom:8px}
+.sf-process-grid p{font-size:14px;margin:0}
+.sf-location-section{background:var(--sf-deep);color:#fff}
+.sf-location-section .sf-kicker{color:#f5cb66}
+.sf-location-section p{color:#c9dfd1}
+.sf-location-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.sf-location-grid>div:last-child{padding:26px;border:1px solid #ffffff30;border-radius:8px;background:#ffffff08}
+.sf-location-grid h3{font-size:24px}
+.sf-credit-wrap{padding:20px max(5vw,20px)}
+.sf-credits{font-size:12px;color:var(--sf-muted);background:transparent}
+.sf-credits li{margin:6px 16px 6px 0}
+.sf-reveal.sf-wait{opacity:0;transform:translateY(24px)}
+.sf-reveal{transition:opacity .65s ease,transform .65s ease}
+.sf-reveal:focus-within{opacity:1!important;transform:none!important}
+@media(max-width:900px){.sf-header .wrap{flex-wrap:wrap;min-height:64px}.sf-menu-toggle{display:grid;place-items:center;margin-left:auto}.sf-header nav{display:none;width:100%;margin:0;padding-bottom:10px;flex-direction:column;align-items:stretch}.sf-header nav.is-open{display:flex}.sf-header nav a{justify-content:flex-start;flex:none}.sf-stat-grid{grid-template-columns:repeat(2,1fr);gap:22px 0}.sf-stat:nth-child(2){border:0}.sf-stat:nth-child(3){padding-left:0}.sf-intro-grid{grid-template-columns:1fr}.sf-intro-visual{min-height:350px}.sf-crop-grid{grid-template-columns:repeat(2,1fr)}.sf-process-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.sf-header .logo{font-size:19px}.sf-header .logo svg{width:35px;height:35px}.sf-slides{min-height:570px}.sf-slide-content{padding-bottom:112px}.sf-slide h1,.sf-slide h2{font-size:clamp(39px,10vw,54px)}.sf-shade{background:linear-gradient(90deg,#051b12e8,#07221780)}.sf-controls-inner{gap:9px;padding-bottom:18px}.sf-dots button{width:23px}.sf-slide-number{font-size:10px}.sf-control-buttons{gap:5px}.sf-control-buttons button{width:42px;height:42px}.sf-section-head{display:block}.sf-section-head>p{margin-top:16px}.sf-intro-visual{min-height:300px}.sf-crop-grid{gap:10px}.sf-crop-copy{padding:12px}.sf-crop-copy h3{font-size:18px}.sf-process-grid,.sf-location-grid{grid-template-columns:1fr}.sf-stat strong{font-size:36px}.sf-stat>span{font-size:13px}.sf-location-grid>div:last-child{padding:20px}}
+@media(prefers-reduced-motion:reduce){.sf-slide,.sf-hero-photo,.sf-reveal,.sf-crop-card,.sf-crop-image img,.sf-primary{transition:none!important;animation:none!important;transform:none!important}.sf-slide.is-active .sf-slide-content>*{animation:none!important}.sf-reveal.sf-wait{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -103,39 +203,51 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 <span><b>China</b> +86 (number to be added)</span>
 <span><b>Liberia</b> +231 (number to be added)</span>
 </div></div>
-<header><div class="wrap">
+<header class="sf-header"><div class="wrap">
 <a class="logo" href="#about"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#123a2b"/><path d="M11 23c2-9 8-13 13-14-1 6-5 12-13 14z" fill="#c62a1f"/><path d="M22 9c0-2 1-3 3-4" stroke="#2f7d4f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>Sodaco Farms<small>Sodaco Biogenetics Inc.</small></span></a>
-<nav id="nav"><a href="#about">About us</a><a href="#crops">Crops</a><a href="#faq">FAQ</a><a href="#contact">Contact us</a></nav>
+<button class="sf-menu-toggle" type="button" aria-label="Open navigation" aria-controls="nav" aria-expanded="false">☰</button><nav id="nav"><a href="#about">About us</a><a href="#crops">Crops</a><a href="#faq">FAQ</a><a class="sf-nav-cta" href="#contact">Contact us <span aria-hidden="true"> ↗</span></a></nav>
 </div></header>
 
 <main>
 <section class="page" id="p-about">
-<div class="hero band"><div class="wrap">
-<div class="txt"><h1>Contract-grown chili, maize, soybean and onions from Liberia</h1>
-<p>Sodaco Biogenetics Inc., trading as Sodaco Farms, operates a 5,000-acre irrigated estate in Fonnor, Grand Cape Mount County. Buyers sign an offtake agreement first; we then grow, grade and deliver their crop all year round.</p></div>
-<svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Irrigated fields with chili plants at dawn">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a2b"/><stop offset="1" stop-color="#2d6a4a"/></linearGradient>
-<g id="plant"><path d="M0 0v-46" stroke="#1d5a37" stroke-width="4"/><ellipse cx="-14" cy="-30" rx="16" ry="8" fill="#2f7d4f" transform="rotate(-20 -14 -30)"/><ellipse cx="14" cy="-38" rx="16" ry="8" fill="#3d9460" transform="rotate(25 14 -38)"/><ellipse cx="-4" cy="-52" rx="12" ry="7" fill="#3d9460"/><path d="M-8 -22c-3 10-1 18 2 22 2-6 2-14-2-22z" fill="#c62a1f"/><path d="M8 -28c4 9 3 17 0 22-2-6-3-13 0-22z" fill="#e0422f"/></g></defs>
-<rect width="1200" height="360" fill="url(#sky)"/>
-<circle class="sun" cx="930" cy="130" r="54" fill="#f0b429"/>
-<path d="M0 190 C200 150 380 175 560 160 C760 142 960 168 1200 150 V360 H0z" fill="#1f5c3d"/>
-<path d="M0 220 C260 200 520 214 760 204 C940 196 1080 206 1200 200 V360 H0z" fill="#27704a"/>
-<g id="rows" stroke="#7fb98f" stroke-width="2" opacity=".55"></g>
-<path d="M0 300 H1200 V360 H0z" fill="#173f2b"/>
-<g id="front"></g>
-</svg>
-</div></div>
-<div class="band"><div class="wrap grid2">
-<div><h2>Every crop is sold before it is planted</h2>
-<p>We work as an offtake farm. Buyers contact us, or we contact them, and both sides sign a legally binding agreement on volume, grade, price and delivery. Only then do we plant that crop, so the buyer gets a dedicated harvest instead of whatever is left at market.</p>
-<ul class="facts"><li><b>5,000</b>acres in Fonnor</li><li><b>4</b>contract crops</li><li><b>5–7</b>months from contract to first delivery</li><li><b>0%</b>Chinese import tariff on Liberian goods</li></ul></div>
-<div><h3>How a deal works</h3>
-<ol class="steps"><li>Buyer enquiry: crop, volume and grade</li><li>Proposal and farm visit: volume, price, schedule</li><li class="key">Signed offtake agreement, legally binding</li><li>We plant to order and report progress</li><li>Harvest, grade, dry or cure, test and store</li><li>Delivery, inspection, acceptance and payment</li></ol></div>
-</div></div>
-<div class="band" style="background:var(--card)"><div class="wrap grid2">
-<div><h3>Where we are</h3><p>Fonnor, Grand Cape Mount County, Liberia. We deliver at the farm gate, to Monrovia, to the Freeport of Monrovia for export, or to the Sierra Leone border.</p></div>
-<div><h3>Why buyers work with us</h3><p>Irrigation lets us grow in the dry season, storage lets us deliver on a schedule, and every bag or bale carries a lot code back to its field, planting date and inputs.</p><a class="btn red" href="#contact">Talk to us about a contract</a></div>
-</div></div>
+<section class="sf-hero" id="sf-carousel" aria-label="Sodaco Farms highlights" aria-roledescription="carousel">
+<div class="sf-slides"><article class="sf-slide is-active" data-slide="0" aria-hidden="false">
+<img class="sf-hero-photo" src="https://upload.wikimedia.org/wikipedia/commons/a/ac/Corn_fields_in_the_United_States.webp" alt="" fetchpriority="high" referrerpolicy="no-referrer">
+<div class="sf-shade"></div><div class="sf-slide-content wrap"><span class="sf-eyebrow">Contract farming · Liberia</span><h1>Growing with purpose.<br>Delivering with precision.</h1><p>Contract-grown chili, maize, soybean and onions. Cultivation planned around commercial buyer requirements.</p><a class="sf-primary" href="#crops">Explore our crops <span aria-hidden="true">↗</span></a></div></article>
+<article class="sf-slide" data-slide="1" aria-hidden="true" inert>
+<img class="sf-hero-photo" data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Chilli_pepper_harvesting.jpg/1280px-Chilli_pepper_harvesting.jpg" alt="" decoding="async" referrerpolicy="no-referrer">
+<div class="sf-shade"></div><div class="sf-slide-content wrap"><span class="sf-eyebrow">Our flagship crop</span><h2>Cultivated for<br>global markets.</h2><p>Fresh and dried chili, grown to agreed buyer specifications.</p><a class="sf-primary" href="#crops">Discover our crops <span aria-hidden="true">↗</span></a></div></article>
+<article class="sf-slide" data-slide="2" aria-hidden="true" inert>
+<img class="sf-hero-photo" data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Center_pivot-001.jpg/1280px-Center_pivot-001.jpg" alt="" decoding="async" referrerpolicy="no-referrer">
+<div class="sf-shade"></div><div class="sf-slide-content wrap"><span class="sf-eyebrow">Modern agriculture</span><h2>Planned for<br>year-round supply.</h2><p>Irrigation, scheduled cultivation and storage support delivery against agreed contracts.</p><a class="sf-primary" href="#faq">Explore our approach <span aria-hidden="true">↗</span></a></div></article>
+<article class="sf-slide" data-slide="3" aria-hidden="true" inert>
+<img class="sf-hero-photo" data-src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Capsicum_annuum-Red_Chilli_Pepper_01.jpg/1024px-Capsicum_annuum-Red_Chilli_Pepper_01.jpg" alt="" decoding="async" referrerpolicy="no-referrer">
+<div class="sf-shade"></div><div class="sf-slide-content wrap"><span class="sf-eyebrow">International partnerships</span><h2>From the field<br>to your market.</h2><p>Dedicated harvests, structured offtake agreements and quality specifications agreed before planting.</p><a class="sf-primary" href="#contact">Partner with us <span aria-hidden="true">↗</span></a></div></article></div>
+<div class="sf-carousel-controls"><div class="wrap sf-controls-inner"><div class="sf-dots" aria-label="Choose slide"><button type="button" data-goto="0" aria-label="Slide 1" aria-pressed="true"><span></span></button><button type="button" data-goto="1" aria-label="Slide 2" aria-pressed="false"><span></span></button><button type="button" data-goto="2" aria-label="Slide 3" aria-pressed="false"><span></span></button><button type="button" data-goto="3" aria-label="Slide 4" aria-pressed="false"><span></span></button></div><span class="sf-slide-number" aria-live="off">01 / 04</span><div class="sf-control-buttons"><button type="button" data-dir="-1" aria-label="Previous slide">←</button><button type="button" id="sf-pause" aria-label="Pause slideshow" aria-pressed="false">Ⅱ</button><button type="button" data-dir="1" aria-label="Next slide">→</button></div></div><div class="sf-progress" aria-hidden="true"><span></span></div></div>
+<span class="sf-photo-note">Illustrative agricultural photography</span>
+</section>
+<section class="sf-stat-band" aria-label="Sodaco Farms in numbers"><div class="wrap sf-stat-grid">
+<div class="sf-stat sf-reveal"><strong><span data-count="5000">5,000</span></strong><span>Acres in Fonnor</span></div>
+<div class="sf-stat sf-reveal"><strong><span data-count="4">4</span></strong><span>Contract crops</span></div>
+<div class="sf-stat sf-reveal"><strong>5–7</strong><span>Months to first delivery</span></div>
+<div class="sf-stat sf-reveal"><strong><span data-count="2000">2,000</span></strong><span>Acres for chili</span></div>
+</div></section>
+<section class="sf-section sf-intro"><div class="wrap sf-intro-grid">
+<div class="sf-intro-visual sf-reveal"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Center_pivot-001.jpg/1280px-Center_pivot-001.jpg" alt="Illustrative irrigated agricultural fields" loading="lazy" decoding="async" referrerpolicy="no-referrer"><div class="sf-location-tag"><span>LIBERIA · WEST AFRICA</span><strong>Fonnor, Grand Cape Mount</strong></div></div>
+<div class="sf-intro-content sf-reveal"><span class="sf-kicker">01 / Who we are</span><h2>Agriculture driven<br>by demand.</h2><p class="sf-lead">Every crop is sold before it is planted.</p><p>Sodaco Biogenetics Inc., trading as Sodaco Farms, operates a 5,000-acre irrigated estate in Fonnor, Grand Cape Mount County. Buyers sign an offtake agreement on volume, grade, price and delivery before cultivation begins.</p><p>We grow, grade and deliver against the contract so buyers receive a dedicated harvest rather than what remains at market.</p><a class="sf-text-link" href="#faq">Discover our approach <span aria-hidden="true">↗</span></a></div>
+</div></section>
+<section class="sf-section sf-crop-section"><div class="wrap"><div class="sf-section-head sf-reveal"><div><span class="sf-kicker">02 / What we grow</span><h2>Four crops.<br>One commitment.</h2></div><p>Our focus is commercial production to agreed specifications, with chili as our main export crop.</p></div><div class="sf-crop-grid"><a class="sf-crop-card sf-reveal" href="#crops"><div class="sf-crop-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Capsicum_annuum-Red_Chilli_Pepper_01.jpg/1024px-Capsicum_annuum-Red_Chilli_Pepper_01.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>01</span></div><div class="sf-crop-copy"><div><h3>Chili pepper</h3><p>Fresh and dried export produce</p></div><span class="sf-arrow" aria-hidden="true">↗</span></div></a>
+<a class="sf-crop-card sf-reveal" href="#crops"><div class="sf-crop-image"><img src="https://upload.wikimedia.org/wikipedia/commons/7/79/VegCorn.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>02</span></div><div class="sf-crop-copy"><div><h3>Maize</h3><p>Feed and food processing</p></div><span class="sf-arrow" aria-hidden="true">↗</span></div></a>
+<a class="sf-crop-card sf-reveal" href="#crops"><div class="sf-crop-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Soy_bean_pods.JPG/960px-Soy_bean_pods.JPG" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>03</span></div><div class="sf-crop-copy"><div><h3>Soybean</h3><p>Feed and oil processing</p></div><span class="sf-arrow" aria-hidden="true">↗</span></div></a>
+<a class="sf-crop-card sf-reveal" href="#crops"><div class="sf-crop-image"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/OnionsOnField.jpg/1024px-OnionsOnField.jpg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span>04</span></div><div class="sf-crop-copy"><div><h3>Onions</h3><p>Red and yellow varieties</p></div><span class="sf-arrow" aria-hidden="true">↗</span></div></a></div></div></section>
+<section class="sf-section sf-process-section"><div class="wrap"><div class="sf-section-head sf-reveal"><div><span class="sf-kicker">03 / Our offtake model</span><h2>From contract to delivery.</h2></div><p>Six steps from your first enquiry to inspection and acceptance of the delivered crop.</p></div><ol class="sf-process-grid"><li class="sf-reveal" style="--delay:0ms"><span class="sf-step-num">01</span><h3>Buyer enquiry</h3><p>Define crop, volume and grade.</p></li>
+<li class="sf-reveal" style="--delay:90ms"><span class="sf-step-num">02</span><h3>Commercial proposal</h3><p>Farm visit, pricing and delivery schedules.</p></li>
+<li class="sf-reveal" style="--delay:180ms"><span class="sf-step-num">03</span><h3>Offtake agreement</h3><p>Sign the legally binding commercial arrangement.</p></li>
+<li class="sf-reveal" style="--delay:0ms"><span class="sf-step-num">04</span><h3>Cultivation</h3><p>Plant to order and report progress.</p></li>
+<li class="sf-reveal" style="--delay:90ms"><span class="sf-step-num">05</span><h3>Harvest & quality</h3><p>Grade, dry or cure, test and store.</p></li>
+<li class="sf-reveal" style="--delay:180ms"><span class="sf-step-num">06</span><h3>Delivery</h3><p>Inspection, acceptance and payment.</p></li></ol></div></section>
+<section class="sf-section sf-location-section"><div class="wrap sf-location-grid"><div class="sf-reveal"><span class="sf-kicker">04 / Where we are</span><h2>Rooted in Liberia.<br>Connected to markets.</h2><p>Fonnor, Grand Cape Mount County, Liberia. Delivery at the farm gate, to Monrovia, to the Freeport of Monrovia for export, or to the Sierra Leone border.</p></div><div class="sf-reveal"><h3>Why buyers work with us</h3><p>Irrigation lets us grow in the dry season, storage lets us deliver on a schedule, and each bag or bale carries a lot code back to its field, planting date and inputs.</p><p>Export terms, including applicable tariffs and market access, are confirmed before contracting.</p><a class="sf-primary" href="#contact">Talk to us about a contract <span aria-hidden="true">↗</span></a></div></div></section>
+<div class="wrap sf-credit-wrap"><details class="sf-credits"><summary>Illustrative photography &amp; credits</summary><p>Images illustrate agricultural activities, not actual Sodaco Farms facilities or crops. Company photographs can replace them when available.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Corn_fields_in_the_United_States.webp" target="_blank" rel="noopener noreferrer">Corn fields in the United States.webp</a> — USDA; Public domain. Displayed with responsive cropping.</li><li><a href="https://commons.wikimedia.org/wiki/File:Chilli_pepper_harvesting.jpg" target="_blank" rel="noopener noreferrer">Chilli pepper harvesting.jpg</a> — Pascal Kings; <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Displayed with responsive cropping.</li><li><a href="https://commons.wikimedia.org/wiki/File:Center_pivot-001.jpg" target="_blank" rel="noopener noreferrer">Center pivot-001.jpg</a> — NJR ZA; <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>. Displayed with responsive cropping.</li><li><a href="https://commons.wikimedia.org/wiki/File:Capsicum_annuum-Red_Chilli_Pepper_01.jpg" target="_blank" rel="noopener noreferrer">Capsicum annuum-Red Chilli Pepper 01.jpg</a> — Sabina Bajracharya; <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Displayed with responsive cropping.</li><li><a href="https://commons.wikimedia.org/wiki/File:VegCorn.jpg" target="_blank" rel="noopener noreferrer">VegCorn.jpg</a> — USDA; Public domain. Displayed with responsive cropping.</li><li><a href="https://commons.wikimedia.org/wiki/File:Soy_bean_pods.JPG" target="_blank" rel="noopener noreferrer">Soy bean pods.JPG</a> — PookieFugglestein; <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>. Displayed with responsive cropping.</li><li><a href="https://commons.wikimedia.org/wiki/File:OnionsOnField.jpg" target="_blank" rel="noopener noreferrer">OnionsOnField.jpg</a> — Bobjgalindo; <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Displayed with responsive cropping.</li></ul></details></div>
 </section>
 
 <section class="page" id="p-crops">
@@ -204,14 +316,41 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-bet
 
 <script>
 {
-const pages=['about','crops','faq','contact'];
-const show=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='about';for(const p of pages)document.getElementById('p-'+p).classList.toggle('on',p===h);for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h)&&a.setAttribute('aria-current','page');window.scrollTo(0,0)};
-for(const a of document.querySelectorAll('#nav a'))a.removeAttribute('aria-current');
-window.addEventListener('hashchange',show);show();
 
-const rows=document.getElementById('rows'),front=document.getElementById('front');
-let s='';for(let i=0;i<22;i++){const x=i*60-60;s+=`<path d="M${600+(x-600)*0.25} 205 L${x} 300" />`}rows.innerHTML=s;
-let f='';for(let i=0;i<14;i++){const x=30+i*88,sc=0.9+((i*37)%5)/10;f+=`<use href="#plant" transform="translate(${x} 318) scale(${sc})"/>`}front.innerHTML=f;
+const pages=['about','crops','faq','contact'];
+const menu=document.querySelector('.sf-menu-toggle'),nav=document.getElementById('nav');
+function closeMenu(){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.textContent='☰';}
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.textContent=open?'×':'☰';});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){closeMenu();menu.focus();}});
+nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
+const desktop=matchMedia('(min-width:901px)');desktop.addEventListener('change',closeMenu);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const carousel=document.getElementById('sf-carousel'),slides=[...carousel.querySelectorAll('.sf-slide')],dots=[...carousel.querySelectorAll('[data-goto]')],pause=carousel.querySelector('#sf-pause'),bar=carousel.querySelector('.sf-progress span'),number=carousel.querySelector('.sf-slide-number');
+const duration=6500;let active=0,paused=motion.matches,hover=false,focused=false,visible=false,elapsed=0,lastTime=0,frame=0,touchStart=null;
+function loadSlide(i){const img=slides[i].querySelector('img');if(img.dataset.src){img.src=img.dataset.src;delete img.dataset.src;}}
+function goSlide(i){active=(i+slides.length)%slides.length;loadSlide(active);slides.forEach((slide,n)=>{const on=n===active;slide.classList.toggle('is-active',on);slide.setAttribute('aria-hidden',String(!on));slide.inert=!on;});dots.forEach((dot,n)=>dot.setAttribute('aria-pressed',String(n===active)));number.textContent=String(active+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');elapsed=0;bar.style.width='0%';}
+function updatePause(){pause.textContent=paused?'▶':'Ⅱ';pause.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');pause.setAttribute('aria-pressed',String(paused));}
+function running(){return !paused&&!hover&&!focused&&visible&&!document.hidden&&document.getElementById('p-about').classList.contains('on');}
+function tick(t){if(!running()){frame=0;lastTime=0;return;}if(lastTime)elapsed+=Math.min(t-lastTime,250);lastTime=t;if(elapsed>=duration)goSlide(active+1);bar.style.width=Math.min(100,elapsed/duration*100)+'%';frame=requestAnimationFrame(tick);}
+function sync(){if(running()){if(!frame){lastTime=0;frame=requestAnimationFrame(tick);}}else if(frame){cancelAnimationFrame(frame);frame=0;lastTime=0;}}
+dots.forEach(dot=>dot.addEventListener('click',()=>goSlide(Number(dot.dataset.goto))));
+carousel.querySelectorAll('[data-dir]').forEach(btn=>btn.addEventListener('click',()=>goSlide(active+Number(btn.dataset.dir))));
+pause.addEventListener('click',()=>{paused=!paused;updatePause();sync();});
+carousel.addEventListener('mouseenter',()=>{hover=true;sync();});carousel.addEventListener('mouseleave',()=>{hover=false;sync();});
+carousel.addEventListener('focusin',()=>{focused=true;sync();});carousel.addEventListener('focusout',e=>{focused=carousel.contains(e.relatedTarget);sync();});
+carousel.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();goSlide(active+(e.key==='ArrowRight'?1:-1));}});
+carousel.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touchStart=t?[t.clientX,t.clientY]:null;},{passive:true});
+carousel.addEventListener('touchend',e=>{const t=e.changedTouches[0];if(t&&touchStart){const dx=t.clientX-touchStart[0],dy=t.clientY-touchStart[1];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)goSlide(active+(dx<0?1:-1));}touchStart=null;},{passive:true});
+carousel.addEventListener('touchcancel',()=>{touchStart=null;},{passive:true});
+document.addEventListener('visibilitychange',sync);
+motion.addEventListener('change',e=>{if(e.matches){paused=true;updatePause();document.querySelectorAll('.sf-wait').forEach(el=>el.classList.remove('sf-wait'));}sync();});
+if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.15}).observe(carousel);}else visible=true;
+updatePause();goSlide(0);
+const revealNodes=[...document.querySelectorAll('.sf-reveal')];
+function animateCount(el){const target=Number(el.dataset.count);if(motion.matches||!Number.isFinite(target))return;const begin=performance.now();function step(now){const p=Math.min(1,(now-begin)/1000),n=Math.round(target*(1-Math.pow(1-p,3)));el.textContent=n.toLocaleString('en-US');if(p<1&&!motion.matches)requestAnimationFrame(step);else el.textContent=target.toLocaleString('en-US');}requestAnimationFrame(step);}
+if('IntersectionObserver'in window&&!motion.matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('sf-wait');entry.target.querySelectorAll('[data-count]').forEach(animateCount);observer.unobserve(entry.target);}}),{threshold:.12});revealNodes.forEach(el=>{el.classList.add('sf-wait');observer.observe(el);});}
+const show=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='about';for(const p of pages)document.getElementById('p-'+p).classList.toggle('on',p===h);for(const a of nav.querySelectorAll('a')){if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}closeMenu();window.scrollTo(0,0);sync();};
+window.addEventListener('hashchange',show);show();
 
 const land=[['Chili, fresh and dried (export)',2000,'#c62a1f'],['Maize and soybean rotation',1750,'#f0b429'],['Onions',1000,'#8e3b8f'],['Infrastructure',250,'#7c8a82']];
 document.getElementById('acres').innerHTML=land.map(([n,a,c])=>`<div class="acre"><span>${n}</span><div class="bar"><i style="width:${a/5000*100}%;background:${c}"></i></div><em>${a.toLocaleString('en-US')} ac</em></div>`).join('');
