@@ -19,6 +19,10 @@ const fragments=routes.map(route=>{
   return html;
 });
 const combined=fragments.join('\n');
+const contactHtml=fragments[routes.indexOf('contact')];
+for(const id of ['chat','nm','ct-company','ct-email','ct-phone','ct-country','ct-type','crop','vol','ct-schedule','txt','wa','copy','ct-preview','lang'])assert.ok(contactHtml.includes('id="'+id+'"'),id);
+assert.doesNotMatch(combined,/\blive\s+chat\b/i);
+assert.doesNotMatch(contactHtml,/href="(?:tel:|mailto:|https?:\/\/wa\.me)/i);
 const faqHtml=fragments[routes.indexOf('faq')];
 for(const id of ['fq-search','fq-categories','fq-count','faqs','fq-empty','fq-reset'])assert.ok(faqHtml.includes('id="'+id+'"'),id);
 assert.match(faqHtml,/href="#contact"/);
