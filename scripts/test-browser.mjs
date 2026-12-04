@@ -71,6 +71,35 @@ async function aboutChecks(page){
   await about.locator('.ab-cta .ab-button').click();
   await routeVisible(page,'contact');
 }
+async function cropsChecks(page){
+ const crops=page.locator('#p-crops');
+ assert.equal(await crops.locator('#cropcards .crop').count(),4);
+ assert.equal(await crops.locator('#acres .acre').count(),4);
+ assert.equal(await crops.locator('#tl .row').count(),4);
+ assert.ok(await crops.evaluate(el=>{const last=el.querySelector('#cr-onions'),acres=el.querySelector('#acres'),tl=el.querySelector('#tl');return Boolean(last.compareDocumentPosition(acres)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(acres.compareDocumentPosition(tl)&Node.DOCUMENT_POSITION_FOLLOWING);}));
+ for(const item of await crops.locator('.cr-product').all()){
+   const layout=await item.evaluate(el=>{const style=getComputedStyle(el),img=el.querySelector('.cr-photo').getBoundingClientRect(),copy=el.querySelector('.cr-product-copy').getBoundingClientRect();return {borderless:style.borderTopWidth==='0px'&&style.backgroundColor==='rgba(0, 0, 0, 0)',order:innerWidth<=900?img.bottom<=copy.top+1:el.classList.contains('cr-reverse')?copy.right<=img.left+1:img.right<=copy.left+1,fit:img.left>=-1&&img.right<=innerWidth+1&&copy.left>=-1&&copy.right<=innerWidth+1};});
+   assert.ok(layout.borderless&&layout.order&&layout.fit,JSON.stringify(layout));
+ }
+ for(const image of await crops.locator('img').all()){await image.scrollIntoViewIfNeeded();await image.evaluate(el=>el.decode());assert.ok(await image.evaluate(el=>el.naturalWidth>0));}
+ await crops.locator('[data-cr-jump="cr-soybean"]').click();
+ assert.equal(await page.evaluate(()=>document.activeElement.id),'cr-title-soybean');
+ const weeks=['21','22','21','29'];
+ for(let i=0;i<4;i++){
+   const row=crops.locator('[data-cr-schedule="'+i+'"]');await row.click();
+   assert.equal(await row.getAttribute('aria-pressed'),'true');
+   assert.equal(await crops.locator('[data-cr-schedule][aria-pressed="true"]').count(),1);
+   assert.equal(await crops.locator('#cr-weeks').innerText(),weeks[i]);
+   assert.ok((await crops.locator('#cr-calendar-detail').innerText()).includes('weeks'));
+ }
+ const expected=['Chili, dried','Chili, fresh','Maize','Soybean','Onions','Chili, dried','Other crop'];
+ for(let i=0;i<expected.length;i++){
+   await crops.locator('[data-cr-enquire]').nth(i).click();
+   await routeVisible(page,'contact');
+   assert.equal(await page.locator('#crop').inputValue(),expected[i]);
+   if(i<expected.length-1){await page.locator('.sf-footer a[href="#crops"]').first().click();await routeVisible(page,'crops');}
+ }
+}
 try{
   const desktop=await setup({width:1440,height:900});
   await desktop.goto(origin+prefix);
@@ -91,9 +120,7 @@ try{
   }
   await desktop.locator('#nav a[href="#crops"]').click();
   await routeVisible(desktop,'crops');
-  assert.equal(await desktop.locator('#cropcards .crop').count(),4);
-  assert.equal(await desktop.locator('#acres .acre').count(),4);
-  assert.equal(await desktop.locator('#tl .row').count(),4);
+  await cropsChecks(desktop);
   await desktop.locator('#nav a[href="#faq"]').click();
   await routeVisible(desktop,'faq');
   assert.equal(await desktop.locator('#faqs details').count(),11);
@@ -131,6 +158,10 @@ try{
   await routeVisible(mobile,'about');
   assert.equal(await mobile.locator('.sf-menu-toggle').getAttribute('aria-expanded'),'false');
   await aboutChecks(mobile);
+  await mobile.locator('.sf-menu-toggle').click();
+  await mobile.locator('#nav a[href="#crops"]').click();
+  await routeVisible(mobile,'crops');
+  await cropsChecks(mobile);
   await mobile.close();
   const motion=await setup({width:1440,height:900},'no-preference');
   await motion.goto(origin+prefix);
