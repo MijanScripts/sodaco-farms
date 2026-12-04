@@ -1,0 +1,7 @@
+/* Sodaco Farms — shared animation and reduced-motion rules */
+@media(prefers-reduced-motion:no-preference){.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+.sf-reveal.sf-wait{opacity:0;transform:translateY(24px)}
+.sf-reveal{transition:opacity .65s ease,transform .65s ease}
+.sf-reveal:focus-within{opacity:1!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.sf-slide,.sf-hero-photo,.sf-reveal,.sf-crop-card,.sf-crop-image img,.sf-primary{transition:none!important;animation:none!important;transform:none!important}.sf-slide.is-active .sf-slide-content>*{animation:none!important}.sf-reveal.sf-wait{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.sf-header>.wrap,.sf-header .logo svg,.sf-header nav a,.sf-header nav a::after{transition:none!important}}
