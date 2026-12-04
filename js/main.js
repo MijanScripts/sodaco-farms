@@ -1,17 +1,16 @@
-import {initHome} from './home.js';
-import {initAbout} from './about.js';
-import {initCrops} from './crops.js?v=sf5';
-import {initFaq} from './faq.js?v=sf6';
-import {initContact} from './contact.js?v=sf7';
+import {initHome} from './home.js?v=sf8';
+import {initAbout} from './about.js?v=sf8';
+import {initCrops} from './crops.js?v=sf8';
+import {initFaq} from './faq.js?v=sf8';
+import {initContact} from './contact.js?v=sf8';
+import {initLanguage,tr} from './language.js?v=sf8';
 
 const routes=['home','about','crops','faq','contact'];
 const mount=document.getElementById('page-root');
 
 async function loadPage(route,signal){
   const url=new URL('pages/'+route+'.html',document.baseURI);
-  if(route==='crops')url.searchParams.set('v','sf5');
-  if(route==='faq')url.searchParams.set('v','sf6');
-  if(route==='contact')url.searchParams.set('v','sf7');
+  url.searchParams.set('v','sf8');
   const response=await fetch(url,{signal});
   if(!response.ok)throw new Error('Could not load '+route+' ('+response.status+')');
   const template=document.createElement('template');
@@ -53,13 +52,15 @@ async function start(){
 }
 
 function initialize(){
+const restoreLanguage=initLanguage();
 const pages=['home','about','crops','faq','contact'];
 const menu=document.querySelector('.sf-menu-toggle'),nav=document.getElementById('nav');
-function closeMenu(){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');menu.textContent='☰';}
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');menu.textContent=open?'×':'☰';});
+function closeMenu(){nav.classList.remove('is-open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label',tr('Open navigation'));menu.textContent='☰';}
+menu.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',tr(open?'Close navigation':'Open navigation'));menu.textContent=open?'×':'☰';});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('is-open')){closeMenu();menu.focus();}});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))closeMenu();});
-const desktop=matchMedia('(min-width:1101px)');desktop.addEventListener('change',closeMenu);
+document.addEventListener('sf-language-change',()=>menu.setAttribute('aria-label',tr(nav.classList.contains('is-open')?'Close navigation':'Open navigation')));
+const desktop=matchMedia('(min-width:1281px)');desktop.addEventListener('change',closeMenu);
 
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
 const {sync}=initHome(motion);
@@ -79,5 +80,6 @@ initAbout();
 initCrops();
 initFaq();
 initContact();
+restoreLanguage();
 }
 start();

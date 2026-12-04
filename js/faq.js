@@ -1,3 +1,4 @@
+import {tr,language} from './language.js?v=sf8';
 /* SF.6 — Buyer information centre: local filtering and native accordions. */
 export function initFaq(){
   const page=document.getElementById('p-faq');
@@ -36,24 +37,24 @@ export function initFaq(){
   const sections=groups.map(([id,label,items])=>{
     const section=make('section',undefined,'fq-group');section.dataset.fqGroup=id;const heading=make('h3',label,'fq-group-heading');heading.id='fq-heading-'+id;section.setAttribute('aria-labelledby',heading.id);section.append(heading);
     items.forEach(([q,a])=>{
-      const details=make('details');details.setAttribute('name','sf-faq-accordion');const summary=make('summary');const icon=make('span',undefined,'fq-indicator');icon.setAttribute('aria-hidden','true');summary.append(make('span',q),icon);const answer=make('p',a,'fq-answer');details.append(summary,answer);section.append(details);records.push({id,details,searchText:(label+' '+q+' '+a).toLocaleLowerCase('en')});
+      const details=make('details');details.setAttribute('name','sf-faq-accordion');const summary=make('summary');const icon=make('span',undefined,'fq-indicator');icon.setAttribute('aria-hidden','true');summary.append(make('span',q),icon);const answer=make('p',a,'fq-answer');details.append(summary,answer);section.append(details);records.push({id,details,label,q,a,summary:summary.firstElementChild,answer});
     });
-    results.append(section);return {id,section};
+    results.append(section);return {id,section,label,heading};
   });
   records[0].details.open=true;
   function update(){
-    const tokens=search.value.trim().toLocaleLowerCase('en').split(/\s+/).filter(Boolean);
+    const tokens=search.value.trim().toLocaleLowerCase(language()).split(/\s+/).filter(Boolean);
     const counts=new Map();let count=0;
     for(const record of records){
-      const visible=(active==='all'||active===record.id)&&tokens.every(term=>record.searchText.includes(term));
+      const visible=(active==='all'||active===record.id)&&tokens.every(term=>(tr(record.label)+' '+tr(record.q)+' '+tr(record.a)+' '+record.label+' '+record.q+' '+record.a).toLocaleLowerCase(language()).includes(term));
       record.details.hidden=!visible;
       if(!visible)record.details.open=false;
       else{count++;counts.set(record.id,(counts.get(record.id)||0)+1);}
     }
     sections.forEach(({id,section})=>{section.hidden=!counts.get(id);});
     controls.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.fqCategory===active)));
-    page.querySelector('#fq-active-topic').textContent=categories.find(c=>c[0]===active)[1];
-    page.querySelector('#fq-count').textContent=count+' '+(count===1?'question':'questions');
+    page.querySelector('#fq-active-topic').textContent=tr(categories.find(c=>c[0]===active)[1]);
+    page.querySelector('#fq-count').textContent=count===1?tr('1 question'):tr('{n} questions',{n:count});
     page.querySelector('#fq-empty').hidden=count!==0;
     clear.hidden=search.value.length===0;
   }
@@ -62,5 +63,11 @@ export function initFaq(){
   search.addEventListener('keydown',event=>{if(event.key==='Escape'&&search.value){event.preventDefault();search.value='';update();}});
   clear.addEventListener('click',()=>{search.value='';update();search.focus();});
   page.querySelector('#fq-reset').addEventListener('click',()=>{active='all';search.value='';update();search.focus();});
+  document.addEventListener('sf-language-change',()=>{
+    controls.forEach((button,i)=>button.firstElementChild.textContent=tr(categories[i][1]));
+    sections.forEach(({heading,label})=>heading.textContent=tr(label));
+    records.forEach(record=>{record.summary.textContent=tr(record.q);record.answer.textContent=tr(record.a);});
+    update();
+  });
   update();
 }
