@@ -33,6 +33,31 @@ async function routeVisible(page,route){
   assert.equal(await page.locator('main > .page.on').count(),1);
   assert.equal(await page.locator('#nav [aria-current="page"]').getAttribute('href'),'#'+route);
 }
+async function aboutChecks(page){
+  const about=page.locator('#p-about');
+  assert.equal((await about.locator('h1').innerText()).replace(/\s+/g,' ').trim(),'Rooted in agriculture. Driven by commitment.');
+  assert.equal(await about.locator('.ab-capability').count(),4);
+  assert.equal(await about.locator('.ab-values article').count(),4);
+  const options=about.locator('.ab-land-option');
+  assert.equal(await options.count(),4);
+  for(let i=0;i<4;i++){
+    const option=options.nth(i);
+    await option.click();
+    assert.equal(await option.getAttribute('aria-pressed'),'true');
+    assert.equal(await about.locator('.ab-land-option[aria-pressed="true"]').count(),1);
+    assert.equal(await about.locator('#ab-land-name').innerText(),await option.getAttribute('data-name'));
+    assert.equal(await about.locator('#ab-land-description').innerText(),await option.getAttribute('data-detail'));
+  }
+  for(const image of await about.locator('img').all()){
+    await image.scrollIntoViewIfNeeded();
+    await image.evaluate(el=>el.decode());
+    assert.ok(await image.evaluate(el=>el.naturalWidth>0),'About image missing');
+  }
+  assert.ok(await about.evaluate(el=>[...el.querySelectorAll('.ab-land-option,.ab-cta .ab-button,.ab-hero h1')].every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=window.innerWidth+1;})),'About content exceeds viewport');
+  assert.ok(await about.evaluate(el=>{const h=el.querySelector('.ab-hero').getBoundingClientRect(),b=el.querySelector('.ab-hero .ab-button').getBoundingClientRect();return b.bottom<=h.bottom+1;}),'About hero is clipped');
+  await about.locator('.ab-cta .ab-button').click();
+  await routeVisible(page,'contact');
+}
 try{
   const desktop=await setup({width:1440,height:900});
   await desktop.goto(origin+prefix);
@@ -72,6 +97,7 @@ try{
   assert.equal(await desktop.locator('#nm').inputValue(),'Example company');
   await desktop.goto(origin+prefix+'#about');
   await routeVisible(desktop,'about');
+  await aboutChecks(desktop);
   await desktop.goto(origin+prefix+'#unknown');
   await routeVisible(desktop,'home');
   await desktop.close();
@@ -91,6 +117,7 @@ try{
   await mobile.locator('#nav a[href="#about"]').click();
   await routeVisible(mobile,'about');
   assert.equal(await mobile.locator('.sf-menu-toggle').getAttribute('aria-expanded'),'false');
+  await aboutChecks(mobile);
   await mobile.close();
   const motion=await setup({width:1440,height:900},'no-preference');
   await motion.goto(origin+prefix);
@@ -99,7 +126,7 @@ try{
   await motion.waitForFunction(()=>document.querySelector('.sf-slide.is-active')?.dataset.slide==='1',{},{timeout:12000});
   await motion.close();
   assert.deepEqual(errors,[]);
-  console.log('PASS: project-subpath browser navigation, slide images and sizing, automatic slideshow, crop data, FAQ, contact state, mobile menu and direct routes');
+  console.log('PASS: project-subpath browser navigation, slide images and sizing, automatic slideshow, crop data, FAQ, contact state, mobile menu, About Us content, acreage controls and direct routes');
 }finally{
   await browser.close();
   await new Promise(resolve=>server.close(resolve));
