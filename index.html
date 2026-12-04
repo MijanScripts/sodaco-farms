@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sodaco Farms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a company website for buyers, confident and plain
+   IDEA a seed-company field sign: bold crop names, rows of a planted field, chili red on leaf green
+   PICTURE an illustrated estate at dawn: drip rows running to the hills, chili plants in front
+   COLOUR leaf green #123a2b fields, white ground, chili red #c62a1f accent, maize gold #f0b429 support
+   TYPE Archivo 800 display + Inter text
+   LAYOUT phone bar, nav, then per page: title over a full-width picture band, content in two columns above 900px, one below */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14201a,#e9efe9);--soft:light-dark(#5a6a61,#a6b5ac);--line:light-dark(#dfe6e1,#25352c);--card:light-dark(#f4f7f4,#15221b);--green:#123a2b;--leaf:#2f7d4f;--red:#c62a1f;--gold:#f0b429}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.phones{background:var(--green);color:#fff;font-size:14px}
+.phones .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding:8px max(5vw,16px);align-items:center}
+.phones b{font-weight:600;color:var(--gold)}
+.phones span{white-space:nowrap}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:10px max(5vw,16px)}
+.logo{font:800 22px/1 Archivo,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo small{display:block;font:500 12px Inter,sans-serif;color:var(--soft);margin-top:3px}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+nav a{text-decoration:none;padding:10px 14px;border-radius:8px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a[aria-current=page]{background:var(--green);color:#fff}
+nav a:hover{background:var(--card)}
+nav a[aria-current=page]:hover{background:var(--green)}
+.hero{background:var(--green);color:#fff;padding:0}
+.hero .wrap{display:grid;gap:0}
+.hero .txt{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px}
+.hero p{color:#d6e6dc;font-size:17px}
+.scene{display:block;width:100%;height:clamp(200px,32vw,360px)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(20px,3vw,40px)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.facts b{display:block;font:800 clamp(24px,3vw,32px)/1.1 Archivo,sans-serif;color:var(--red);white-space:nowrap}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps li.key::before{background:var(--red)}
+.acres{display:grid;gap:10px}
+.acre{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5.5em;gap:10px;align-items:center}
+.acre .bar{height:26px;border-radius:6px;background:var(--line)}
+.acre .bar i{display:block;height:100%;border-radius:6px}
+.acre em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.crop{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card);border-top:6px solid var(--c);border-top-left-radius:12px;border-top-right-radius:12px}
+.crop dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0;font-size:15px}
+.crop dt{color:var(--soft)}
+.crop dd{margin:0}
+.tl{display:grid;gap:12px}
+.tl .row{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:10px;align-items:center}
+.tl .track{display:flex;height:22px;border-radius:5px;overflow:hidden;background:var(--line)}
+.tl .track i{display:block;height:100%}
+.tl .lab{grid-column:2;font-size:14px;color:var(--soft);margin-top:-6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--soft);margin-top:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--k);margin-right:6px;vertical-align:-1px}
+.cn{background:linear-gradient(var(--red),#9e1f16);color:#fff;border-radius:14px;padding:clamp(20px,3vw,36px)}
+.cn p,.cn li{color:#ffe7e3}
+.cn h2{color:#fff}
+details{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-bottom:10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px;list-style-position:inside}
+details p{padding:0 16px 6px}
+.box{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.tel{font:700 20px Archivo,sans-serif;white-space:nowrap}
+.qr{width:132px;height:132px;border:2px dashed var(--soft);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--soft);padding:8px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+textarea{min-height:110px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;border:0;font:600 16px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--green);color:#fff}
+.btn.red{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:14px;color:var(--soft)}
+.msg{margin-top:10px;font-size:14px;color:var(--leaf);min-height:1.4em}
+footer{background:var(--green);color:#d6e6dc;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.page{display:none}
+.page.on{display:block}
+@media(max-width:600px){.acre{grid-template-columns:minmax(0,1fr) 5em}.acre .bar{grid-column:1/-1;grid-row:2}nav{margin-left:0;width:100%}nav a{flex:1;justify-content:center;padding:10px 6px}}
+@media(prefers-reduced-motion:no-preference){.sun{animation:rise 2.4s ease-out both}@keyframes rise{from{transform:translateY(40px);opacity:0}}}
+</style>
+</head>
+<body>
+<div class="phones" aria-label="Phone numbers"><div class="wrap">
+<span><b>North America</b> +1 (number to be added)</span>
+<span><b>China</b> +86 (number to be added)</span>
+<span><b>Liberia</b> +231 (number to be added)</span>
+</div></div>
+<header><div class="wrap">
+<a class="logo" href="#about"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#123a2b"/><path d="M11 23c2-9 8-13 13-14-1 6-5 12-13 14z" fill="#c62a1f"/><path d="M22 9c0-2 1-3 3-4" stroke="#2f7d4f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span>Sodaco Farms<small>Sodaco Biogenetics Inc.</small></span></a>
+<nav id="nav"><a href="#about">About us</a><a href="#crops">Crops</a><a href="#faq">FAQ</a><a href="#contact">Contact us</a></nav>
+</div></header>
+
+<main>
+<section class="page" id="p-about">
+<div class="hero band"><div class="wrap">
+<div class="txt"><h1>Contract-grown chili, maize, soybean and onions from Liberia</h1>
+<p>Sodaco Biogenetics Inc., trading as Sodaco Farms, operates a 5,000-acre irrigated estate in Fonnor, Grand Cape Mount County. Buyers sign an offtake agreement first; we then grow, grade and deliver their crop all year round.</p></div>
+<svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Irrigated fields with chili plants at dawn">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#123a2b"/><stop offset="1" stop-color="#2d6a4a"/></linearGradient>
+<g id="plant"><path d="M0 0v-46" stroke="#1d5a37" stroke-width="4"/><ellipse cx="-14" cy="-30" rx="16" ry="8" fill="#2f7d4f" transform="rotate(-20 -14 -30)"/><ellipse cx="14" cy="-38" rx="16" ry="8" fill="#3d9460" transform="rotate(25 14 -38)"/><ellipse cx="-4" cy="-52" rx="12" ry="7" fill="#3d9460"/><path d="M-8 -22c-3 10-1 18 2 22 2-6 2-14-2-22z" fill="#c62a1f"/><path d="M8 -28c4 9 3 17 0 22-2-6-3-13 0-22z" fill="#e0422f"/></g></defs>
+<rect width="1200" height="360" fill="url(#sky)"/>
+<circle class="sun" cx="930" cy="130" r="54" fill="#f0b429"/>
+<path d="M0 190 C200 150 380 175 560 160 C760 142 960 168 1200 150 V360 H0z" fill="#1f5c3d"/>
+<path d="M0 220 C260 200 520 214 760 204 C940 196 1080 206 1200 200 V360 H0z" fill="#27704a"/>
+<g id="rows" stroke="#7fb98f" stroke-width="2" opacity=".55"></g>
+<path d="M0 300 H1200 V360 H0z" fill="#173f2b"/>
+<g id="front"></g>
+</svg>
+</div></div>
+<div class="band"><div class="wrap grid2">
+<div><h2>Every crop is sold before it is planted</h2>
+<p>We work as an offtake farm. Buyers contact us, or we contact them, and both sides sign a legally binding agreement on volume, grade, price and delivery. Only then do we plant that crop, so the buyer gets a dedicated harvest instead of whatever is left at market.</p>
+<ul class="facts"><li><b>5,000</b>acres in Fonnor</li><li><b>4</b>contract crops</li><li><b>5–7</b>months from contract to first delivery</li><li><b>0%</b>Chinese import tariff on Liberian goods</li></ul></div>
+<div><h3>How a deal works</h3>
+<ol class="steps"><li>Buyer enquiry: crop, volume and grade</li><li>Proposal and farm visit: volume, price, schedule</li><li class="key">Signed offtake agreement, legally binding</li><li>We plant to order and report progress</li><li>Harvest, grade, dry or cure, test and store</li><li>Delivery, inspection, acceptance and payment</li></ol></div>
+</div></div>
+<div class="band" style="background:var(--card)"><div class="wrap grid2">
+<div><h3>Where we are</h3><p>Fonnor, Grand Cape Mount County, Liberia. We deliver at the farm gate, to Monrovia, to the Freeport of Monrovia for export, or to the Sierra Leone border.</p></div>
+<div><h3>Why buyers work with us</h3><p>Irrigation lets us grow in the dry season, storage lets us deliver on a schedule, and every bag or bale carries a lot code back to its field, planting date and inputs.</p><a class="btn red" href="#contact">Talk to us about a contract</a></div>
+</div></div>
+</section>
+
+<section class="page" id="p-crops">
+<div class="band"><div class="wrap">
+<h1>Chili is our main export crop, on 2,000 of 5,000 acres</h1>
+<div class="acres" id="acres"></div>
+<p class="note" style="margin-top:12px">Other crops can be considered on a case-by-case basis, depending on soil and climate, the volume needed and the contract terms.</p>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap crops" id="cropcards"></div></div>
+<div class="band" style="background:var(--card)"><div class="wrap">
+<h2>First delivery arrives about 5 to 7 months after signing</h2>
+<p class="note">Planning estimate in weeks after the contract is signed; chili then delivers weekly for about six months.</p>
+<div class="tl" id="tl"></div>
+<div class="key" id="tlkey"></div>
+</div></div>
+<div class="band"><div class="wrap cn">
+<h2>For Chinese buyers: dried and fresh chili</h2>
+<div class="grid2"><div>
+<p>Chili grown to your variety, pungency (SHU), colour (ASTA) and moisture specification, dried, graded and shipped in full containers from the Freeport of Monrovia. China applies zero tariffs on 100% of tariff lines for Liberian products since December 2024.</p>
+<p>Fresh chili is offered to Chinese companies in Liberia and West Africa; fresh export to China depends on plant-quarantine market access, which we confirm before offering it.</p></div>
+<ul><li>GACC registration of our drying and packing facility before first shipment</li><li>Phytosanitary certificate and certificate of origin with every shipment</li><li>Forward contracts, pre-finance, joint investment in drying lines, technical partnerships</li><li>Meet us at a farm visit or at the China International Import Expo, the China-Africa Economic and Trade Expo or the Canton Fair</li></ul>
+</div></div></div>
+</section>
+
+<section class="page" id="p-faq">
+<div class="band"><div class="wrap" style="max-width:860px">
+<h1>Questions buyers ask us</h1>
+<div id="faqs"></div>
+<p class="note">Not answered here? <a href="#contact">Contact us</a>.</p>
+</div></div>
+</section>
+
+<section class="page" id="p-contact">
+<div class="band"><div class="wrap">
+<h1>Contact Sodaco Farms</h1>
+<div class="grid2">
+<div class="box"><h3>Call us</h3>
+<p class="tel">Phone 1: number to be added</p>
+<p class="tel">Phone 2: number to be added</p>
+<p>Fonnor, Grand Cape Mount County, Liberia</p>
+<h3>WeChat 微信</h3>
+<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div class="qr">WeChat QR code to be added</div><p style="margin:0">WeChat ID: to be added<br><span class="note">Scan the code in WeChat to chat with our China desk.</span></p></div>
+<h3 style="margin-top:18px">Translate this page</h3>
+<label for="lang" style="margin-top:0">Language</label>
+<select id="lang"><option value="">Choose a language</option><option value="zh-CN">中文 (Chinese)</option><option value="fr">Français</option><option value="es">Español</option><option value="ar">العربية</option></select>
+<div id="google_translate_element"></div>
+<p class="note">Uses Google Translate once the site is live on your domain.</p>
+</div>
+<div class="box"><h3>Chat with us</h3>
+<p>Write your message and send it by WhatsApp, or copy it into WeChat.</p>
+<form id="chat">
+<label for="nm">Name and company</label><input id="nm" autocomplete="organization">
+<label for="crop">Crop</label><select id="crop"><option>Chili, dried</option><option>Chili, fresh</option><option>Maize</option><option>Soybean</option><option>Onions</option><option>Other crop</option></select>
+<label for="vol">Volume needed (tonnes per month or season)</label><input id="vol" inputmode="decimal">
+<label for="txt">Message</label><textarea id="txt"></textarea>
+<div class="btns"><button class="btn" type="submit" id="wa">Send by WhatsApp</button><button class="btn ghost" type="button" id="copy">Copy for WeChat</button></div>
+<div class="msg" id="msg" role="status"></div>
+</form>
+<p class="note">Live chat will appear here once the site is live.</p>
+</div>
+</div></div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap"><span>Sodaco Biogenetics Inc. (Sodaco Farms) · Fonnor, Grand Cape Mount County, Liberia</span><span>Phone numbers, WhatsApp and WeChat details to be added.</span></div></footer>
+
+<script>
+{
+const pages=['about','crops','faq','contact'];
+const show=()=>{let h=location.hash.slice(1);if(!pages.includes(h))h='about';for(const p of pages)document.getElementById('p-'+p).classList.toggle('on',p===h);for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+h)&&a.setAttribute('aria-current','page');window.scrollTo(0,0)};
+for(const a of document.querySelectorAll('#nav a'))a.removeAttribute('aria-current');
+window.addEventListener('hashchange',show);show();
+
+const rows=document.getElementById('rows'),front=document.getElementById('front');
+let s='';for(let i=0;i<22;i++){const x=i*60-60;s+=`<path d="M${600+(x-600)*0.25} 205 L${x} 300" />`}rows.innerHTML=s;
+let f='';for(let i=0;i<14;i++){const x=30+i*88,sc=0.9+((i*37)%5)/10;f+=`<use href="#plant" transform="translate(${x} 318) scale(${sc})"/>`}front.innerHTML=f;
+
+const land=[['Chili, fresh and dried (export)',2000,'#c62a1f'],['Maize and soybean rotation',1750,'#f0b429'],['Onions',1000,'#8e3b8f'],['Infrastructure',250,'#7c8a82']];
+document.getElementById('acres').innerHTML=land.map(([n,a,c])=>`<div class="acre"><span>${n}</span><div class="bar"><i style="width:${a/5000*100}%;background:${c}"></i></div><em>${a.toLocaleString('en-US')} ac</em></div>`).join('');
+
+const crops=[['Chili pepper','#c62a1f','2,000 acres','Dried whole chili (stem-on or stemless) and fresh chili','Moisture 10% or less for dried; SHU, ASTA colour, aflatoxin and residues to buyer spec','Pressed bales, bags, crates; full containers'],['Maize','#f0b429','1,750-acre rotation with soybean','Grain for feed mills, traders and food processors','Moisture 13.5% or less; aflatoxin tested on every lot','50 kg bags or bulk'],['Soybean','#6b8e23','Same rotation block','Grain for feed and oil processors','Moisture 12% or less; foreign matter 2% or less','50 kg bags or bulk'],['Onions','#8e3b8f','1,000 acres','Red or yellow bulbs, dry-season crop','Fully cured, firm, sized (for example 45–75 mm)','25 kg or 50 kg mesh bags']];
+document.getElementById('cropcards').innerHTML=crops.map(([n,c,a,u,g,p])=>`<article class="crop" style="--c:${c}"><h3>${n}</h3><p style="margin:0">${u}</p><dl><dt>Land</dt><dd>${a}</dd><dt>Grade</dt><dd>${g}</dd><dt>Packing</dt><dd>${p}</dd></dl></article>`).join('');
+
+const st={prep:['Contract and prep','#9aa59f'],nur:['Nursery','#4fb39a'],grow:['Growing','#2f7d4f'],post:['Harvest, dry or cure','#e08aa8'],pick:['Picking and weekly delivery','#f08a5d']};
+const tl=[['Maize',[['prep',4],['grow',16],['post',2]],22],['Soybean',[['prep',4],['grow',15],['post',2]],21],['Onions',[['prep',3],['nur',7],['grow',16],['post',3]],29],['Chili',[['prep',3],['nur',6],['grow',12],['pick',24]],21]];
+const max=46;
+document.getElementById('tl').innerHTML=tl.map(([n,seg,w])=>`<div class="row"><b>${n}</b><div class="track">${seg.map(([k,d])=>`<i title="${st[k][0]}: ${d} weeks" style="width:${d/max*100}%;background:${st[k][1]}"></i>`).join('')}</div><div class="lab">First delivery: week ${w}, about ${Math.round(w/4.33)} months</div></div>`).join('');
+document.getElementById('tlkey').innerHTML=Object.values(st).map(([n,c])=>`<span style="--k:${c}">${n}</span>`).join('');
+
+const faq=[['How does your offtake model work?','You tell us the crop, volume, grade and delivery schedule you need. We send a proposal, you visit the farm if you wish, and we sign a legally binding offtake agreement. We then plant against your volume, report progress during the season, and deliver to the agreed grade.'],['How long from signing to first delivery?','About 5 months for maize, soybean and chili, and about 7 months for onions. Onions grow best when transplanted from November to January, so a contract signed later is supplied from stored onions or joins the next dry-season planting.'],['Which crops do you grow?','Chili (fresh and dried) on 2,000 acres, maize and soybean in rotation on 1,750 acres, and onions on 1,000 acres. Other crops can be considered on a case-by-case basis.'],['Can you supply all year round?','Yes. Irrigation lets us grow in the dry season, chili is planted in monthly batches, and grain and onions are stored so deliveries follow your schedule rather than only the harvest.'],['How is price agreed?','You can choose a fixed price per season, a floor price plus a share of any market rise, or cost-plus with an agreed margin. Prices are agreed per buyer before planting.'],['Can we pre-finance a crop?','Yes. A buyer advance at signing, repaid in produce, can earn a better price or priority volume.'],['How do you guarantee quality?','Every lot is graded and tested to the contract specification, including aflatoxin for maize, and carries a lot code back to its field. You may inspect our fields and stores at any time and test each lot on delivery.'],['Do you export chili to China?','Dried chili is our main export crop. China applies zero tariffs to Liberian products, and we register our facility with China Customs (GACC) before the first shipment. Each shipment carries a phytosanitary certificate and certificate of origin.'],['Where do you deliver?','At the farm gate in Fonnor, to Monrovia, to the Freeport of Monrovia for export, or to the Sierra Leone border.'],['What if a harvest falls short?','We notify you early and either deliver from stock, deliver later, or refund any advance on the missing volume, as the contract sets out.'],['Can we visit the farm?','Yes. Contact us to arrange a visit to Fonnor, Grand Cape Mount County.']];
+document.getElementById('faqs').innerHTML=faq.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const lang=document.getElementById('lang');
+lang.addEventListener('change',()=>{const v=lang.value;if(!v)return;const c=document.querySelector('.goog-te-combo');if(c){c.value=v;c.dispatchEvent(new Event('change'))}else{document.getElementById('msg').textContent=''}});
+window.googleTranslateElementInit=()=>{try{new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'zh-CN,fr,es,ar'},'google_translate_element')}catch(e){}};
+const gs=document.createElement('script');gs.src='https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';gs.onerror=()=>{};document.body.appendChild(gs);
+
+const text=()=>{const g=id=>document.getElementById(id).value.trim();return `Hello Sodaco Farms. ${g('nm')?'This is '+g('nm')+'. ':''}We are interested in ${g('crop')}${g('vol')?', about '+g('vol')+' tonnes':''}. ${g('txt')}`.trim()};
+const msg=document.getElementById('msg');
+document.getElementById('chat').addEventListener('submit',e=>{e.preventDefault();msg.textContent='WhatsApp opens once the company WhatsApp number is added to the site.';});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());msg.textContent='Message copied. Paste it into WeChat.'}catch(e){msg.textContent='Copy was blocked here. Select your message and copy it by hand.'}});
+}
+</script>
+</body>
+</html>
