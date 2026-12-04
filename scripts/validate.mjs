@@ -23,6 +23,8 @@ assert.equal((combined.match(/class="sf-slide(?: is-active)?"/g)||[]).length,4);
 assert.match(combined,/Contract farming · Liberia/);
 assert.doesNotMatch(combined,/class="sf-photo-note"/);
 assert.match(combined,/Illustrative photography &amp; credits/);
+assert.match(index,/family=IBM\+Plex\+Sans/);
+for(const name of ['global','home','about','crops','faq','contact','motion'])assert.doesNotMatch(fs.readFileSync('css/'+name+'.css','utf8'),/\bArchivo\b|\bInter\s*,/,name);
 const main=fs.readFileSync('js/main.js','utf8');
 assert.ok(main.includes("if(!pages.includes(h))h='home';"));
 assert.match(main,/Promise\.all\(routes\.map/);
@@ -30,7 +32,7 @@ assert.match(fs.readFileSync('js/home.js','utf8'),/const duration=6500;/);
 for(const name of ['global','home','about','crops','faq','contact','motion']){
   const path='css/'+name+'.css';
   assert.ok(fs.existsSync(path),path);
-  assert.ok(index.includes('href="'+path+'"'),path);
+  assert.ok([...index.matchAll(/href="([^"\n]+)"/g)].some(m=>m[1].split('?')[0]===path),path);
 }
 for(const name of ['main',...routes]){
   const path='js/'+name+'.js';

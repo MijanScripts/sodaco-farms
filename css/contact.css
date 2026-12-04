@@ -1,8 +1,8 @@
 /* Sodaco Farms — contact page */
-.tel{font:700 20px Archivo,sans-serif;white-space:nowrap}
+.tel{font:700 20px var(--sf-font);white-space:nowrap}
 .qr{width:132px;height:132px;border:2px dashed var(--soft);border-radius:10px;display:grid;place-items:center;text-align:center;font-size:13px;color:var(--soft);padding:8px}
 label{display:block;font-weight:600;margin:12px 0 4px}
-input,select,textarea{width:100%;font:16px Inter,sans-serif;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+input,select,textarea{width:100%;font:16px var(--sf-font);padding:10px 12px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 textarea{min-height:110px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .msg{margin-top:10px;font-size:14px;color:var(--leaf);min-height:1.4em}
