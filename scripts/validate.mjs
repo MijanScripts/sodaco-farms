@@ -19,6 +19,10 @@ const fragments=routes.map(route=>{
   return html;
 });
 const combined=fragments.join('\n');
+const faqHtml=fragments[routes.indexOf('faq')];
+for(const id of ['fq-search','fq-categories','fq-count','faqs','fq-empty','fq-reset'])assert.ok(faqHtml.includes('id="'+id+'"'),id);
+assert.match(faqHtml,/href="#contact"/);
+assert.match(faqHtml,/href="#crops"/);
 const cropHtml=fragments[routes.indexOf('crops')];
 const cropIds=['cr-chili','cr-maize','cr-soybean','cr-onions'];
 const positions=cropIds.map(id=>cropHtml.indexOf('id="'+id+'"'));
