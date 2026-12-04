@@ -1,6 +1,6 @@
 import {initHome} from './home.js';
 import {initAbout} from './about.js';
-import {initCrops} from './crops.js';
+import {initCrops} from './crops.js?v=sf5';
 import {initFaq} from './faq.js';
 import {initContact} from './contact.js';
 
@@ -8,7 +8,9 @@ const routes=['home','about','crops','faq','contact'];
 const mount=document.getElementById('page-root');
 
 async function loadPage(route,signal){
-  const response=await fetch(new URL('pages/'+route+'.html',document.baseURI),{signal});
+  const url=new URL('pages/'+route+'.html',document.baseURI);
+  if(route==='crops')url.searchParams.set('v','sf5');
+  const response=await fetch(url,{signal});
   if(!response.ok)throw new Error('Could not load '+route+' ('+response.status+')');
   const template=document.createElement('template');
   template.innerHTML=await response.text();
