@@ -15,7 +15,7 @@ export function initContact(){
     const lines=fields.map(([label,id])=>[tr(label),get(id).tagName==='SELECT'?tr(get(id).value.trim()):get(id).value.trim()]).filter(([,v])=>v).map(([label,v])=>label+': '+v);
     return [tr('Hello Sodaco Farms.'),'',...lines].join('\n');
   }
-  function refresh(){preview.value=text();const url=whatsappUrl(preview.value);retry.href=url.length<=8000?url:whatsappUrl();retry.hidden=false;return url;}
+  function refresh(){preview.value=text();const url=whatsappUrl(preview.value);retry.href=url.length<=8000?url:whatsappUrl();retry.hidden=!form.checkValidity();return url;}
   function prepare(){refresh();prepared.hidden=false;return preview.value;}
   form.addEventListener('submit',e=>{
     e.preventDefault();
@@ -45,5 +45,5 @@ export function initContact(){
   }
   document.addEventListener('sf-language-change',()=>{if(!prepared.hidden)refresh();msg.textContent=tr(status);});
   // Crop links set the existing select directly before routing to Contact.
-  window.addEventListener('hashchange',()=>{if(location.hash==='#contact'&&!prepared.hidden)preview.value=text();});
+  window.addEventListener('hashchange',()=>{if(location.hash==='#contact'&&!prepared.hidden){refresh();setStatus('');}});
 }

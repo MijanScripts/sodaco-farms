@@ -163,7 +163,7 @@ async function contactChecks(page){
  const calls=await page.evaluate(()=>window.__waHandoffs);assert.equal(calls.length,1);assert.deepEqual(calls[0].slice(1),['_blank','noopener,noreferrer']);
  const url=new URL(calls[0][0]);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/17802324672');assert.equal(url.searchParams.get('text'),await preview.inputValue());assert.equal(await contact.locator('#ct-wa-retry').getAttribute('href'),url.href);
  await contact.locator('#txt').fill('中'.repeat(3000));await contact.locator('#wa').click();assert.equal(await page.evaluate(()=>window.__waHandoffs.length),1);assert.match(await contact.locator('#msg').innerText(),/too long/);assert.equal(await contact.locator('#ct-wa-retry').getAttribute('href'),'https://wa.me/17802324672');assert.ok((await preview.inputValue()).includes('中'.repeat(3000)));
- await contact.locator('#ct-email').fill('invalid-email');await contact.locator('#wa').click();assert.equal(await page.evaluate(()=>window.__waHandoffs.length),1);await contact.locator('#ct-email').fill(values['ct-email']);
+ await contact.locator('#ct-email').fill('invalid-email');assert.ok(!(await contact.locator('#ct-wa-retry').isVisible()));await contact.locator('#wa').click();assert.equal(await page.evaluate(()=>window.__waHandoffs.length),1);await contact.locator('#ct-email').fill(values['ct-email']);
  await contact.locator('#txt').fill('Revised packing requirements');
  assert.match(await preview.inputValue(),/Revised packing requirements/);
  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('blocked');}}}));
@@ -202,7 +202,7 @@ async function languageChecks(page){
    if(lang==='en')assert.deepEqual(current,original);else assert.ok(current.every((value,i)=>value!==original[i]),'A page heading was not translated');
    const before=await page.evaluate(()=>window.__waHandoffs.length);await page.locator('#wa').click();assert.ok((await page.locator('#ct-preview').inputValue()).includes('Example company'));
    const sent=await page.evaluate(()=>window.__waHandoffs.slice(-1)[0][0]);assert.equal(await page.evaluate(()=>window.__waHandoffs.length),before+1);assert.equal(new URL(sent).searchParams.get('text'),await page.locator('#ct-preview').inputValue());
-   if(lang==='fr'){assert.match(await page.locator('#ct-preview').inputValue(),/Entreprise: Example company/);assert.match(await page.locator('#msg').innerText(),/rien n'a été envoyé/);}
+   if(lang==='fr'){assert.match(await page.locator('#ct-preview').inputValue(),/Entreprise: Example company/);assert.match(await page.locator('#msg').innerText(),/rien n'a été envoyé/i);}
    if(lang==='ar')assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).direction),'rtl');
    assert.equal(await page.locator('#ct-company').inputValue(),'Example company');assert.equal(await page.locator('#crop').inputValue(),'Onions');
    assert.ok(await trigger.evaluate(el=>{const r=el.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;}));
@@ -213,7 +213,7 @@ async function languageChecks(page){
    await page.locator('.fq-assistance a[href="#crops"]').click();await routeVisible(page,'crops');
    await page.locator('[data-cr-schedule="2"]').click();assert.equal(await page.locator('#cr-weeks').innerText(),'21');
    if(lang==='zh-CN')assert.equal(await page.locator('#cr-selected').innerText(),'大豆');
-   await page.locator('[data-cr-enquire="Onions"]').click();await routeVisible(page,'contact');assert.equal(await page.locator('#crop').inputValue(),'Onions');
+   await page.locator('[data-cr-enquire="Onions"]').click();await routeVisible(page,'contact');assert.equal(await page.locator('#crop').inputValue(),'Onions');assert.equal(new URL(await page.locator('#ct-wa-retry').getAttribute('href')).searchParams.get('text'),await page.locator('#ct-preview').inputValue());
  }
  await choose('fr');await page.reload();await routeVisible(page,'contact');assert.equal(await page.locator('html').getAttribute('lang'),'fr');assert.equal(await page.locator('#ct-title').innerText(),headings.fr);
  await choose('en');assert.equal(await page.locator('#ct-title').innerText(),headings.en);
