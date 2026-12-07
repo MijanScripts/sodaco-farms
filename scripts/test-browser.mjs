@@ -148,15 +148,22 @@ async function contactChecks(page){
  assert.equal(await contact.locator('.ct-channel').count(),3);
  assert.doesNotMatch(await contact.innerText(),/live chat/i);
  assert.equal(await contact.locator('.ct-qr').count(),1);
- const values={'nm':'Example buyer','ct-company':'Example company','ct-email':'buyer@example.invalid','ct-phone':'+000000000','ct-country':'Example country','vol':'100','ct-schedule':'Monthly','txt':'Grade A, mesh bags'};
+ await page.evaluate(()=>{window.__waHandoffs=[];window.open=(...args)=>{window.__waHandoffs.push(args);return null;};});
+ const direct=contact.locator('#ct-wa-direct');assert.equal(await direct.getAttribute('href'),'https://wa.me/17802324672');assert.equal(await direct.getAttribute('target'),'_blank');assert.match(await direct.getAttribute('rel'),/noopener noreferrer/);
+ await direct.evaluate(el=>el.addEventListener('click',e=>{e.preventDefault();window.__directWa=el.href;},{once:true}));await direct.click();assert.equal(await page.evaluate(()=>window.__directWa),'https://wa.me/17802324672');
+ const values={'nm':'Example buyer','ct-company':'Example company','ct-email':'buyer@example.invalid','ct-phone':'+000000000','ct-country':'Example country','vol':'100','ct-schedule':'Monthly','txt':'Grade A & mesh bags + 50%? #1 中文 العربية'};
  for(const [id,value] of Object.entries(values))await contact.locator('#'+id).fill(value);
  await contact.locator('#ct-type').selectOption('International export');
  await contact.locator('#crop').selectOption('Onions');
  await contact.locator('#wa').click();
- assert.match(await contact.locator('#msg').innerText(),/nothing has been sent/i);
+ assert.match(await contact.locator('#msg').innerText(),/nothing has been sent automatically/i);
  assert.ok(await contact.locator('#ct-prepared').isVisible());
  const preview=contact.locator('#ct-preview');
  for(const value of [...Object.values(values),'International export','Onions'])assert.ok((await preview.inputValue()).includes(value),value);
+ const calls=await page.evaluate(()=>window.__waHandoffs);assert.equal(calls.length,1);assert.deepEqual(calls[0].slice(1),['_blank','noopener,noreferrer']);
+ const url=new URL(calls[0][0]);assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/17802324672');assert.equal(url.searchParams.get('text'),await preview.inputValue());assert.equal(await contact.locator('#ct-wa-retry').getAttribute('href'),url.href);
+ await contact.locator('#txt').fill('中'.repeat(3000));await contact.locator('#wa').click();assert.equal(await page.evaluate(()=>window.__waHandoffs.length),1);assert.match(await contact.locator('#msg').innerText(),/too long/);assert.equal(await contact.locator('#ct-wa-retry').getAttribute('href'),'https://wa.me/17802324672');assert.ok((await preview.inputValue()).includes('中'.repeat(3000)));
+ await contact.locator('#ct-email').fill('invalid-email');await contact.locator('#wa').click();assert.equal(await page.evaluate(()=>window.__waHandoffs.length),1);await contact.locator('#ct-email').fill(values['ct-email']);
  await contact.locator('#txt').fill('Revised packing requirements');
  assert.match(await preview.inputValue(),/Revised packing requirements/);
  await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('blocked');}}}));
@@ -193,7 +200,8 @@ async function languageChecks(page){
    assert.equal(await page.locator('#nm').getAttribute('placeholder'),placeholders[lang]);
    const current=await page.evaluate(()=>[...document.querySelectorAll('#p-home h1,#p-about h1,#p-crops h1,#p-faq h1,#p-contact h1')].map(el=>el.textContent));
    if(lang==='en')assert.deepEqual(current,original);else assert.ok(current.every((value,i)=>value!==original[i]),'A page heading was not translated');
-   await page.locator('#wa').click();assert.ok((await page.locator('#ct-preview').inputValue()).includes('Example company'));
+   const before=await page.evaluate(()=>window.__waHandoffs.length);await page.locator('#wa').click();assert.ok((await page.locator('#ct-preview').inputValue()).includes('Example company'));
+   const sent=await page.evaluate(()=>window.__waHandoffs.slice(-1)[0][0]);assert.equal(await page.evaluate(()=>window.__waHandoffs.length),before+1);assert.equal(new URL(sent).searchParams.get('text'),await page.locator('#ct-preview').inputValue());
    if(lang==='fr'){assert.match(await page.locator('#ct-preview').inputValue(),/Entreprise: Example company/);assert.match(await page.locator('#msg').innerText(),/rien n'a été envoyé/);}
    if(lang==='ar')assert.equal(await page.locator('body').evaluate(el=>getComputedStyle(el).direction),'rtl');
    assert.equal(await page.locator('#ct-company').inputValue(),'Example company');assert.equal(await page.locator('#crop').inputValue(),'Onions');

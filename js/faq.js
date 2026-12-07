@@ -1,4 +1,4 @@
-import {tr,language} from './language.js?v=sf8';
+import {tr,language} from './language.js?v=sf86';
 /* SF.6 — Buyer information centre: local filtering and native accordions. */
 export function initFaq(){
   const page=document.getElementById('p-faq');

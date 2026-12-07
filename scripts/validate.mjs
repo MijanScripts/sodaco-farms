@@ -20,7 +20,7 @@ const fragments=routes.map(route=>{
 });
 const combined=fragments.join('\n');
 const contactHtml=fragments[routes.indexOf('contact')];
-for(const id of ['chat','nm','ct-company','ct-email','ct-phone','ct-country','ct-type','crop','vol','ct-schedule','txt','wa','copy','ct-preview'])assert.ok(contactHtml.includes('id="'+id+'"'),id);
+for(const id of ['chat','nm','ct-company','ct-email','ct-phone','ct-country','ct-type','crop','vol','ct-schedule','txt','wa','copy','ct-preview','ct-wa-direct','ct-wa-retry','ct-wa-number'])assert.ok(contactHtml.includes('id="'+id+'"'),id);
 assert.doesNotMatch(combined,/\blive\s+chat\b/i);
 assert.doesNotMatch(contactHtml,/href="(?:tel:|mailto:|https?:\/\/wa\.me)/i);
 assert.doesNotMatch(contactHtml,/id="lang"|google_translate_element/);
@@ -36,6 +36,12 @@ for(const html of [index.replace(/<head>[\s\S]*?<\/head>/,'').replace(/<script[\
  for(const key of keys.filter(x=>/[a-zA-Z]/.test(x)))assert.ok(Object.hasOwn(catalogue,key)||intentionallyUntranslated.has(key),'Missing static translation: '+key);
 }
 console.log('PASS: complete static catalogue coverage, four translations per key, template variables preserved');
+const {WHATSAPP_NUMBER,whatsappUrl}=await import('../js/contact-config.js');
+assert.equal(WHATSAPP_NUMBER,'17802324672');
+assert.equal(whatsappUrl(),'https://wa.me/'+WHATSAPP_NUMBER);
+const sample='Hello & 您好 / مرحبًا?\n50 tonnes #1 +';
+const handoff=new URL(whatsappUrl(sample));assert.equal(handoff.origin,'https://wa.me');assert.equal(handoff.pathname,'/'+WHATSAPP_NUMBER);assert.equal(handoff.searchParams.get('text'),sample);
+assert.doesNotMatch(contactHtml,/WhatsApp number to be added/);
 const faqHtml=fragments[routes.indexOf('faq')];
 for(const id of ['fq-search','fq-categories','fq-count','faqs','fq-empty','fq-reset'])assert.ok(faqHtml.includes('id="'+id+'"'),id);
 assert.match(faqHtml,/href="#contact"/);
@@ -61,7 +67,7 @@ for(const name of ['global','home','about','crops','faq','contact','motion']){
   assert.ok(fs.existsSync(path),path);
   assert.ok([...index.matchAll(/href="([^"\n]+)"/g)].some(m=>m[1].split('?')[0]===path),path);
 }
-for(const name of ['main','language',...routes]){
+for(const name of ['main','language','contact-config',...routes]){
   const path='js/'+name+'.js';
   const check=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
   assert.equal(check.status,0,check.stderr);

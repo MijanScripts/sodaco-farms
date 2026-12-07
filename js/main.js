@@ -1,16 +1,16 @@
-import {initHome} from './home.js?v=sf8';
-import {initAbout} from './about.js?v=sf8';
-import {initCrops} from './crops.js?v=sf8';
-import {initFaq} from './faq.js?v=sf8';
-import {initContact} from './contact.js?v=sf8';
-import {initLanguage,tr} from './language.js?v=sf8';
+import {initHome} from './home.js?v=sf86';
+import {initAbout} from './about.js?v=sf86';
+import {initCrops} from './crops.js?v=sf86';
+import {initFaq} from './faq.js?v=sf86';
+import {initContact} from './contact.js?v=sf86';
+import {initLanguage,tr} from './language.js?v=sf86';
 
 const routes=['home','about','crops','faq','contact'];
 const mount=document.getElementById('page-root');
 
 async function loadPage(route,signal){
   const url=new URL('pages/'+route+'.html',document.baseURI);
-  url.searchParams.set('v','sf8');
+  url.searchParams.set('v',route==='contact'?'sf86':'sf8');
   const response=await fetch(url,{signal});
   if(!response.ok)throw new Error('Could not load '+route+' ('+response.status+')');
   const template=document.createElement('template');

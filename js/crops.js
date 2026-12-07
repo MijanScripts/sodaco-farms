@@ -1,4 +1,4 @@
-import {tr} from './language.js?v=sf8';
+import {tr} from './language.js?v=sf86';
 /* SF.5 — Production estimates, interactive calendar and crop enquiries. */
 export function initCrops(){
  const page=document.getElementById('p-crops');
