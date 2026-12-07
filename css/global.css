@@ -146,3 +146,8 @@ nav a{flex:1;justify-content:center;padding:10px 6px}
 /* Shared page loading state */
 .sf-loading{min-height:240px;display:grid;place-content:center;text-align:center;padding:36px 20px;color:var(--soft)}
 .sf-loading button{justify-self:center}
+
+/* SF.8.10 — Native phone dialler links. */
+.phones .sf-phone-link{color:inherit;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;unicode-bidi:isolate}
+.phones .sf-phone-link:hover{color:var(--gold)}
+.phones .sf-phone-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}

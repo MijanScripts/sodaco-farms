@@ -145,6 +145,16 @@ async function faqChecks(page){
 async function contactChecks(page){
  const contact=page.locator('#p-contact'),form=contact.locator('#chat');
  assert.equal(await contact.locator('.ct-region').count(),3);
+ for(const phone of [page.locator('.phones .sf-phone-link'),contact.locator('.ct-region .sf-phone-link')]){
+   assert.equal(await phone.count(),1);
+   assert.equal(await phone.getAttribute('href'),'tel:+17802324672');
+   assert.equal(await phone.innerText(),'+1 780 232 4672');
+   assert.equal(await phone.getAttribute('dir'),'ltr');
+   await phone.evaluate(el=>el.addEventListener('click',e=>{e.preventDefault();window.__dialTarget=el.getAttribute('href');},{once:true}));
+   await phone.click();assert.equal(await page.evaluate(()=>window.__dialTarget),'tel:+17802324672');
+ }
+ assert.match(await page.locator('.phones').innerText(),/\+86 \(number to be added\)/);
+ assert.match(await page.locator('.phones').innerText(),/\+231 \(number to be added\)/);
  assert.equal(await contact.locator('.ct-channel').count(),3);
  assert.doesNotMatch(await contact.innerText(),/live chat/i);
  assert.equal(await contact.locator('.ct-qr').count(),1);
@@ -197,6 +207,7 @@ async function languageChecks(page){
  await trigger.focus();await trigger.press('ArrowDown');assert.equal(await trigger.getAttribute('aria-expanded'),'true');await page.keyboard.press('End');assert.equal(await page.evaluate(()=>document.activeElement.dataset.language),'ar');await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.activeElement.id),'sf-language-trigger');
  for(const lang of ['zh-CN','fr','es','ar','en']){
    await choose(lang);assert.equal(await page.locator('#ct-title').innerText(),headings[lang]);
+   for(const phone of await page.locator('.sf-phone-link').all()){assert.equal(await phone.getAttribute('href'),'tel:+17802324672');assert.equal(await phone.innerText(),'+1 780 232 4672');}
    assert.equal(await page.locator('#nm').getAttribute('placeholder'),placeholders[lang]);
    const current=await page.evaluate(()=>[...document.querySelectorAll('#p-home h1,#p-about h1,#p-crops h1,#p-faq h1,#p-contact h1')].map(el=>el.textContent));
    if(lang==='en')assert.deepEqual(current,original);else assert.ok(current.every((value,i)=>value!==original[i]),'A page heading was not translated');

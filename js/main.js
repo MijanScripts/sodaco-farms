@@ -10,7 +10,7 @@ const mount=document.getElementById('page-root');
 
 async function loadPage(route,signal){
   const url=new URL('pages/'+route+'.html',document.baseURI);
-  url.searchParams.set('v',route==='contact'?'sf86':'sf8');
+  url.searchParams.set('v',route==='contact'?'sf810':'sf8');
   const response=await fetch(url,{signal});
   if(!response.ok)throw new Error('Could not load '+route+' ('+response.status+')');
   const template=document.createElement('template');
