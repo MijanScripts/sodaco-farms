@@ -156,12 +156,6 @@ export default {
     "Requisitos adicionales",
     "متطلبات إضافية"
   ],
-  "Communication details are pending. This form prepares a message in your browser; it does not submit an enquiry to Sodaco Farms.": [
-    "联系方式待确认。此表单仅在您的浏览器中准备消息，不会向 Sodaco Farms 提交咨询。",
-    "Les coordonnées sont en attente. Ce formulaire prépare un message dans votre navigateur ; il n'envoie pas de demande à Sodaco Farms.",
-    "Los datos de contacto están pendientes. Este formulario prepara un mensaje en su navegador; no envía una consulta a Sodaco Farms.",
-    "بيانات الاتصال قيد التأكيد. يعد هذا النموذج رسالة في متصفحك ولا يرسل استفسارًا إلى Sodaco Farms."
-  ],
   "Send by WhatsApp": [
     "通过 WhatsApp 发送",
     "Envoyer par WhatsApp",
@@ -246,23 +240,11 @@ export default {
     "Elija cómo comunicarse.",
     "اختر طريقة التواصل."
   ],
-  "Contact information will be updated once official details are available.": [
-    "正式联系方式确认后将更新。",
-    "Les coordonnées seront mises à jour lorsque les informations officielles seront disponibles.",
-    "Los datos de contacto se actualizarán cuando estén disponibles los datos oficiales.",
-    "ستحدث معلومات الاتصال عند توفر البيانات الرسمية."
-  ],
   "Direct commercial enquiries and conversations.": [
     "直接商业咨询和交流。",
     "Demandes commerciales et échanges directs.",
     "Consultas comerciales y conversaciones directas.",
     "استفسارات ومحادثات تجارية مباشرة."
-  ],
-  "WhatsApp number to be added": [
-    "WhatsApp 号码待添加",
-    "Numéro WhatsApp à ajouter",
-    "Número de WhatsApp pendiente",
-    "رقم واتساب سيضاف لاحقًا"
   ],
   "Communication with Chinese buyers.": [
     "与中国买家沟通。",
@@ -456,12 +438,6 @@ export default {
     "Hola, Sodaco Farms.",
     "مرحبًا Sodaco Farms."
   ],
-  "WhatsApp opens once the company WhatsApp number is added. Your enquiry is prepared below; nothing has been sent.": [
-    "添加公司 WhatsApp 号码后即可打开 WhatsApp。您的咨询已在下方准备好；尚未发送任何内容。",
-    "WhatsApp sera accessible lorsque le numéro de l'entreprise aura été ajouté. Votre demande est préparée ci-dessous ; rien n'a été envoyé.",
-    "WhatsApp estará disponible cuando se añada el número de la empresa. Su consulta está preparada abajo; no se ha enviado nada.",
-    "سيفتح واتساب بعد إضافة رقم الشركة. استفسارك معد أدناه؛ لم يرسل أي شيء."
-  ],
   "Enquiry copied. Paste it into your preferred communication channel. Nothing has been sent.": [
     "咨询已复制。请粘贴到您选择的沟通渠道中。尚未发送任何内容。",
     "Demande copiée. Collez-la dans le canal de communication de votre choix. Rien n'a été envoyé.",
@@ -473,5 +449,41 @@ export default {
     "La copie automatique est indisponible. Copiez manuellement la demande sélectionnée. Rien n'a été envoyé.",
     "La copia automática no está disponible. Copie manualmente la consulta seleccionada. No se ha enviado nada.",
     "النسخ التلقائي غير متاح. انسخ الاستفسار المحدد يدويًا. لم يرسل أي شيء."
+  ],
+  "WhatsApp will open with your prepared enquiry. Review and send the message there. The website does not send it automatically.": [
+    "WhatsApp 将打开并显示已准备好的咨询。请在其中检查并发送消息。网站不会自动发送。",
+    "WhatsApp s'ouvrira avec votre demande préparée. Vérifiez et envoyez le message dans WhatsApp. Le site ne l'envoie pas automatiquement.",
+    "WhatsApp se abrirá con su consulta preparada. Revise y envíe el mensaje allí. El sitio no lo envía automáticamente.",
+    "سيفتح واتساب مع الاستفسار المعد. راجع الرسالة وأرسلها هناك. لا يرسل الموقع الرسالة تلقائيًا."
+  ],
+  "WhatsApp is available now. Other contact details will be updated when confirmed.": [
+    "WhatsApp 现已可用。其他联系方式将在确认后更新。",
+    "WhatsApp est désormais disponible. Les autres coordonnées seront mises à jour après confirmation.",
+    "WhatsApp ya está disponible. Los demás datos de contacto se actualizarán cuando se confirmen.",
+    "واتساب متاح الآن. ستحدث بيانات الاتصال الأخرى بعد تأكيدها."
+  ],
+  "Your enquiry is ready. If WhatsApp did not open, use the link below. Nothing has been sent automatically.": [
+    "您的咨询已准备好。如果 WhatsApp 未打开，请使用下方链接。尚未自动发送任何内容。",
+    "Votre demande est prête. Si WhatsApp ne s'est pas ouvert, utilisez le lien ci-dessous. Rien n'a été envoyé automatiquement.",
+    "Su consulta está preparada. Si WhatsApp no se abrió, use el enlace de abajo. No se ha enviado nada automáticamente.",
+    "استفسارك جاهز. إذا لم يفتح واتساب، استخدم الرابط أدناه. لم يرسل أي شيء تلقائيًا."
+  ],
+  "Your enquiry is too long for a WhatsApp link. Copy the full message below and paste it into the direct WhatsApp chat.": [
+    "您的咨询内容过长，无法通过 WhatsApp 链接传递。请复制下方完整消息，粘贴到 WhatsApp 对话中。",
+    "Votre demande est trop longue pour un lien WhatsApp. Copiez le message complet ci-dessous et collez-le dans la conversation WhatsApp directe.",
+    "Su consulta es demasiado larga para un enlace de WhatsApp. Copie el mensaje completo de abajo y péguelo en el chat directo de WhatsApp.",
+    "استفسارك طويل جدًا لرابط واتساب. انسخ الرسالة الكاملة أدناه والصقها في المحادثة المباشرة على واتساب."
+  ],
+  "Chat on WhatsApp": [
+    "在 WhatsApp 上聊天",
+    "Discuter sur WhatsApp",
+    "Chatear por WhatsApp",
+    "تحدث عبر واتساب"
+  ],
+  "Open WhatsApp": [
+    "打开 WhatsApp",
+    "Ouvrir WhatsApp",
+    "Abrir WhatsApp",
+    "افتح واتساب"
   ]
 };

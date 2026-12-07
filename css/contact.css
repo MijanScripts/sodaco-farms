@@ -100,3 +100,11 @@
  #p-contact.on .ct-hero-copy,#p-contact.on .ct-hero-photo img{animation:none}
  #p-contact .ct-button,#p-contact .ct-visit-photo img{transition:none;transform:none}
 }
+
+/* SF.8.6 — WhatsApp contact action. */
+#p-contact .ct-wa-icon{flex-shrink:0}
+#p-contact .ct-channel>.ct-wa-icon{color:light-dark(#128c4a,#65d692)}
+#p-contact #ct-wa-number{font-weight:600;unicode-bidi:isolate;text-align:start;display:inline-block;margin:0 0 14px}
+#p-contact .ct-wa-direct{display:flex;width:fit-content;max-width:100%;margin-top:8px}
+#p-contact #ct-wa-retry{margin-top:12px}
+#p-contact #wa{justify-content:center;gap:10px}

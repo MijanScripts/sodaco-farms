@@ -1,4 +1,4 @@
-import {tr} from './language.js?v=sf8';
+import {tr} from './language.js?v=sf86';
 /* Homepage slideshow. Initialize once, after the page fragments are mounted. */
 export function initHome(motion){
 const carousel=document.getElementById('sf-carousel'),slides=[...carousel.querySelectorAll('.sf-slide')],dots=[...carousel.querySelectorAll('[data-goto]')],pause=carousel.querySelector('#sf-pause'),bar=carousel.querySelector('.sf-progress span'),number=carousel.querySelector('.sf-slide-number');
