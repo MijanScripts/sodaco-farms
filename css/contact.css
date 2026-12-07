@@ -108,3 +108,6 @@
 #p-contact .ct-wa-direct{display:flex;width:fit-content;max-width:100%;margin-top:8px}
 #p-contact #ct-wa-retry{margin-top:12px}
 #p-contact #wa{justify-content:center;gap:10px}
+
+#p-contact .ct-region .sf-phone-link{display:inline-block;color:var(--ct-accent);font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;unicode-bidi:isolate}
+#p-contact .ct-region .sf-phone-link:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}

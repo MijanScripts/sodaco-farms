@@ -22,7 +22,7 @@ const combined=fragments.join('\n');
 const contactHtml=fragments[routes.indexOf('contact')];
 for(const id of ['chat','nm','ct-company','ct-email','ct-phone','ct-country','ct-type','crop','vol','ct-schedule','txt','wa','copy','ct-preview','ct-wa-direct','ct-wa-retry','ct-wa-number'])assert.ok(contactHtml.includes('id="'+id+'"'),id);
 assert.doesNotMatch(combined,/\blive\s+chat\b/i);
-assert.doesNotMatch(contactHtml,/href="(?:tel:|mailto:|https?:\/\/wa\.me)/i);
+assert.doesNotMatch(contactHtml,/href="(?:mailto:|https?:\/\/wa\.me)/i);
 assert.doesNotMatch(contactHtml,/id="lang"|google_translate_element/);
 assert.match(index,/id="sf-language-trigger"/);
 assert.equal((index.match(/data-language="/g)||[]).length,5);
@@ -38,6 +38,17 @@ for(const html of [index.replace(/<head>[\s\S]*?<\/head>/,'').replace(/<script[\
 console.log('PASS: complete static catalogue coverage, four translations per key, template variables preserved');
 const {WHATSAPP_NUMBER,whatsappUrl}=await import('../js/contact-config.js');
 assert.equal(WHATSAPP_NUMBER,'17802324672');
+for(const html of [index,contactHtml]){
+ const links=[...html.matchAll(/href="(tel:[^"]+)"/g)].map(m=>m[1]);
+ assert.deepEqual(links,['tel:+'+WHATSAPP_NUMBER]);
+ assert.match(html,/\+1 780 232 4672/);
+}
+assert.doesNotMatch(index,/\+1 \(number to be added\)/);
+assert.doesNotMatch(contactHtml,/\+1 · Number to be added/);
+assert.match(index,/\+86 \(number to be added\)/);
+assert.match(index,/\+231 \(number to be added\)/);
+assert.match(contactHtml,/\+86 · Number to be added/);
+assert.match(contactHtml,/\+231 · Number to be added/);
 assert.equal(whatsappUrl(),'https://wa.me/'+WHATSAPP_NUMBER);
 const sample='Hello & 您好 / مرحبًا?\n50 tonnes #1 +';
 const handoff=new URL(whatsappUrl(sample));assert.equal(handoff.origin,'https://wa.me');assert.equal(handoff.pathname,'/'+WHATSAPP_NUMBER);assert.equal(handoff.searchParams.get('text'),sample);
