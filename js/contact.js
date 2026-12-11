@@ -1,4 +1,4 @@
-import {tr} from './language.js?v=sf86';
+import {tr} from './language.js?v=sf101';
 import {WHATSAPP_NUMBER,whatsappUrl} from './contact-config.js?v=sf86';
 /* SF.8.6 — Local enquiry preparation and user-initiated WhatsApp handoff. */
 export function initContact(){

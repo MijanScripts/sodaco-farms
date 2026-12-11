@@ -1,4 +1,3 @@
-// Columns: Simplified Chinese, French, Spanish, Arabic.
 export default {
   "Buyer information centre": [
     "买家信息中心",
@@ -209,12 +208,6 @@ export default {
     "Quelles cultures produisez-vous ?",
     "¿Qué cultivos producen?",
     "ما المحاصيل التي تزرعونها؟"
-  ],
-  "Chili (fresh and dried) on 2,000 acres, maize and soybean in rotation on a shared 1,750-acre block, and onions on 1,000 acres. Other crops can be considered on a case-by-case basis.": [
-    "鲜辣椒和干辣椒种植面积 2,000 英亩，玉米和大豆共用 1,750 英亩轮作区，洋葱种植面积 1,000 英亩。其他作物可逐案考虑。",
-    "Piments frais et séchés sur 2 000 acres, maïs et soja en rotation sur une parcelle commune de 1 750 acres, et oignons sur 1 000 acres. D'autres cultures peuvent être envisagées au cas par cas.",
-    "Chile fresco y seco en 2.000 acres, maíz y soja en rotación en un bloque compartido de 1.750 acres y cebollas en 1.000 acres. Pueden considerarse otros cultivos caso por caso.",
-    "فلفل حار طازج ومجفف على 2,000 أكر، وذرة وفول صويا بالتناوب على مساحة مشتركة تبلغ 1,750 أكرًا، وبصل على 1,000 أكر. ويمكن النظر في محاصيل أخرى حسب كل حالة."
   ],
   "Can you supply all year round?": [
     "你们能全年供货吗？",

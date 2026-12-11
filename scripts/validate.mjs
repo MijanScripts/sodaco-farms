@@ -53,6 +53,17 @@ assert.equal(whatsappUrl(),'https://wa.me/'+WHATSAPP_NUMBER);
 const sample='Hello & 您好 / مرحبًا?\n50 tonnes #1 +';
 const handoff=new URL(whatsappUrl(sample));assert.equal(handoff.origin,'https://wa.me');assert.equal(handoff.pathname,'/'+WHATSAPP_NUMBER);assert.equal(handoff.searchParams.get('text'),sample);
 assert.doesNotMatch(contactHtml,/WhatsApp number to be added/);
+const {LAND_RANGES,LAND_SCALE}=await import('../js/land-allocation.js');
+assert.equal(LAND_SCALE,1000);
+assert.deepEqual(LAND_RANGES.map(([n,min,max])=>[n,min,max]),[['Chili pepper',50,1000],['Maize',100,1000],['Soya (Soybean)',100,500],['Onions',100,1000],['Others',null,500]]);
+const aboutHtml=fragments[routes.indexOf('about')];
+for(const [n,min,max,c,r,detail] of LAND_RANGES){
+ assert.ok(aboutHtml.includes('data-name="'+n+'" data-detail="'+detail+'" data-min="'+(min??'')+'" data-max="'+max+'"'),n);
+ for(const key of [n,r,detail,'Negotiable'])assert.ok(Object.hasOwn(catalogue,key),key);
+}
+assert.doesNotMatch(combined,/1,750|2,000|ab-percent|shared maize and soybean rotation block/i);
+assert.doesNotMatch(fs.readFileSync('js/faq.js','utf8'),/1,750|2,000/);
+assert.match(fragments[0],/50–1,000<\/strong><span>Acres for chili/);
 const faqHtml=fragments[routes.indexOf('faq')];
 for(const id of ['fq-search','fq-categories','fq-count','faqs','fq-empty','fq-reset'])assert.ok(faqHtml.includes('id="'+id+'"'),id);
 assert.match(faqHtml,/href="#contact"/);
@@ -78,7 +89,7 @@ for(const name of ['global','home','about','crops','faq','contact','motion']){
   assert.ok(fs.existsSync(path),path);
   assert.ok([...index.matchAll(/href="([^"\n]+)"/g)].some(m=>m[1].split('?')[0]===path),path);
 }
-for(const name of ['main','language','contact-config',...routes]){
+for(const name of ['main','language','contact-config','land-allocation',...routes]){
   const path='js/'+name+'.js';
   const check=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
   assert.equal(check.status,0,check.stderr);

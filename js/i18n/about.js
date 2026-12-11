@@ -1,4 +1,3 @@
-// Columns: Simplified Chinese, French, Spanish, Arabic.
 export default {
   "About us": [
     "关于我们",
@@ -198,23 +197,11 @@ export default {
     "Distribución planificada de la tierra.",
     "تخصيص مدروس للأراضي."
   ],
-  "Our estate allocation balances dedicated crops, rotational production and supporting infrastructure.": [
-    "园区土地分配兼顾专用作物、轮作和配套基础设施。",
-    "La répartition du domaine équilibre cultures dédiées, rotations et infrastructures de soutien.",
-    "La distribución de la finca equilibra cultivos dedicados, rotaciones e infraestructura de apoyo.",
-    "يوازن توزيع أراضي المزرعة بين المحاصيل المخصصة والدورات الزراعية والبنية التحتية الداعمة."
-  ],
   "acres of agricultural estate": [
     "英亩农业园区",
     "acres de domaine agricole",
     "acres de finca agrícola",
     "أكر من الأراضي الزراعية"
-  ],
-  "Maize and soybean share the same rotation block. The remaining land supports chili, onions and infrastructure.": [
-    "玉米和大豆共用同一轮作区。其余土地用于辣椒、洋葱及基础设施。",
-    "Le maïs et le soja partagent la même parcelle de rotation. Le reste des terres est consacré aux piments, aux oignons et aux infrastructures.",
-    "El maíz y la soja comparten el mismo bloque de rotación. El terreno restante se destina a chile, cebolla e infraestructura.",
-    "تشترك الذرة وفول الصويا في مساحة تناوب واحدة. وتخصص بقية الأراضي للفلفل الحار والبصل والبنية التحتية."
   ],
   "View crop specifications": [
     "查看作物规格",
@@ -227,54 +214,6 @@ export default {
     "Répartition des terres du domaine",
     "Distribución de tierras de la finca",
     "توزيع أراضي المزرعة"
-  ],
-  "Select a crop or infrastructure to explore its allocation.": [
-    "选择作物或基础设施，查看其用地分配。",
-    "Sélectionnez une culture ou les infrastructures pour explorer leur allocation.",
-    "Seleccione un cultivo o infraestructura para consultar su asignación.",
-    "اختر محصولًا أو البنية التحتية للاطلاع على المساحة المخصصة."
-  ],
-  "2,000 ac": [
-    "2,000 英亩",
-    "2 000 acres",
-    "2.000 acres",
-    "2,000 أكر"
-  ],
-  "Maize & soybean": [
-    "玉米和大豆",
-    "Maïs et soja",
-    "Maíz y soja",
-    "الذرة وفول الصويا"
-  ],
-  "1,750 ac": [
-    "1,750 英亩",
-    "1 750 acres",
-    "1.750 acres",
-    "1,750 أكر"
-  ],
-  "1,000 ac": [
-    "1,000 英亩",
-    "1 000 acres",
-    "1.000 acres",
-    "1,000 أكر"
-  ],
-  "Infrastructure": [
-    "基础设施",
-    "Infrastructures",
-    "Infraestructura",
-    "البنية التحتية"
-  ],
-  "250 ac": [
-    "250 英亩",
-    "250 acres",
-    "250 acres",
-    "250 أكر"
-  ],
-  "Dedicated to fresh and dried chili, our main export crop.": [
-    "专用于鲜辣椒和干辣椒，即我们的主要出口作物。",
-    "Consacré aux piments frais et séchés, notre principale culture d'exportation.",
-    "Dedicado al chile fresco y seco, nuestro principal cultivo de exportación.",
-    "مخصص للفلفل الحار الطازج والمجفف، محصولنا الرئيسي للتصدير."
   ],
   "04 / Operational capabilities": [
     "04 / 运营能力",
@@ -474,12 +413,6 @@ export default {
     "Rotación de cultivos",
     "تناوب المحاصيل"
   ],
-  "Use the shared maize and soybean rotation block.": [
-    "使用玉米和大豆共用轮作区。",
-    "Utiliser la parcelle commune de rotation maïs-soja.",
-    "Utilizar el bloque compartido de rotación de maíz y soja.",
-    "استخدام مساحة التناوب المشتركة للذرة وفول الصويا."
-  ],
   "Traceable production": [
     "可追溯生产",
     "Production traçable",
@@ -617,30 +550,6 @@ export default {
     "Catégories de répartition des terres",
     "Categorías de distribución de tierras",
     "فئات توزيع الأراضي"
-  ],
-  "Maize and soybean": [
-    "玉米和大豆",
-    "Maïs et soja",
-    "Maíz y soja",
-    "الذرة وفول الصويا"
-  ],
-  "A shared rotation block for grain and oilseed production.": [
-    "用于谷物和油籽生产的共用轮作区。",
-    "Une parcelle de rotation commune pour céréales et oléagineux.",
-    "Bloque de rotación compartido para cereales y oleaginosas.",
-    "مساحة تناوب مشتركة لإنتاج الحبوب والبذور الزيتية."
-  ],
-  "Dedicated land for red or yellow onion production.": [
-    "专用于红色或黄色洋葱生产的土地。",
-    "Terres dédiées à la production d'oignons rouges ou jaunes.",
-    "Tierra dedicada a la producción de cebollas rojas o amarillas.",
-    "أراضٍ مخصصة لإنتاج البصل الأحمر أو الأصفر."
-  ],
-  "Land allocated to infrastructure supporting agricultural operations.": [
-    "用于支持农业运营的基础设施用地。",
-    "Terres allouées aux infrastructures soutenant les opérations agricoles.",
-    "Tierra asignada a infraestructura de apoyo a las operaciones agrícolas.",
-    "أراضٍ مخصصة للبنية التحتية الداعمة للعمليات الزراعية."
   ],
   "Illustrative centre-pivot irrigation": [
     "中心支轴式灌溉示意图",

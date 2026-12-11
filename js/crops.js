@@ -1,11 +1,10 @@
-import {tr} from './language.js?v=sf86';
+import {tr} from './language.js?v=sf101';
+import {LAND_RANGES,LAND_SCALE} from './land-allocation.js?v=sf101';
 /* SF.5 — Production estimates, interactive calendar and crop enquiries. */
 export function initCrops(){
  const page=document.getElementById('p-crops');
- const land=[['Chili, fresh and dried (export)',2000,'#c62a1f'],['Maize and soybean rotation',1750,'#d9a329'],['Onions',1000,'#8e3b8f'],['Infrastructure',250,'#7c8a82']];
- const total=5000;
  const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
- const renderLand=()=>{page.querySelector('#acres').innerHTML=land.map(([n,a,c])=>`<div class="acre"><span>${esc(tr(n))}</span><em>${a.toLocaleString('en-US')} ${esc(tr('ac'))} · ${a/total*100}%</em><div class="bar" aria-hidden="true"><i style="width:${a/total*100}%;background:${c}"></i></div></div>`).join('');};
+ const renderLand=()=>{page.querySelector('#acres').innerHTML=LAND_RANGES.map(([n,min,max,c,r])=>`<div class="acre" data-min="${min??''}" data-max="${max}"><span>${esc(tr(n))}</span><em>${esc(tr(r))}</em><div class="bar" aria-hidden="true"><i style="width:${max/LAND_SCALE*100}%;background:${c}"><b style="width:${(min??0)/max*100}%;background:${c}"></b></i></div>${min===null?'<small class="cr-range-note">'+esc(tr('Negotiable'))+'</small>':''}</div>`).join('');};
  const st={prep:['Contract and preparation','#9aa59f'],nur:['Nursery','#62a89a'],grow:['Cultivation','#2f7d4f'],post:['Harvest, dry or cure','#b98a57'],pick:['Picking and weekly delivery','#c65a40']};
  const tl=[['Chili',[['prep',3],['nur',6],['grow',12],['pick',24]],21],['Maize',[['prep',4],['grow',16],['post',2]],22],['Soybean',[['prep',4],['grow',15],['post',2]],21],['Onions',[['prep',3],['nur',7],['grow',16],['post',3]],29]];
  const max=46,chart=page.querySelector('#tl');
