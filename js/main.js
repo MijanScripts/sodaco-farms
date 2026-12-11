@@ -3,14 +3,14 @@ import {initAbout} from './about.js?v=sf101';
 import {initCrops} from './crops.js?v=sf101';
 import {initFaq} from './faq.js?v=sf101';
 import {initContact} from './contact.js?v=sf101';
-import {initLanguage,tr} from './language.js?v=sf101';
+import {initLanguage,tr} from './language.js?v=sf11';
 
 const routes=['home','about','crops','faq','contact'];
 const mount=document.getElementById('page-root');
 
 async function loadPage(route,signal){
   const url=new URL('pages/'+route+'.html',document.baseURI);
-  url.searchParams.set('v',route==='contact'?'sf810':'sf101');
+  url.searchParams.set('v',route==='contact'?'sf810':(route==='home'||route==='crops'?'sf11':'sf101'));
   const response=await fetch(url,{signal});
   if(!response.ok)throw new Error('Could not load '+route+' ('+response.status+')');
   const template=document.createElement('template');
