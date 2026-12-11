@@ -52,8 +52,9 @@ async function aboutChecks(page){
   }
   assert.equal(await about.locator('.ab-values article').count(),4);
   const options=about.locator('.ab-land-option');
-  assert.equal(await options.count(),4);
-  for(let i=0;i<4;i++){
+  assert.equal(await options.count(),5);
+  assert.deepEqual(await options.locator('strong').allTextContents(),['50–1,000 acres','100–1,000 acres','100–500 acres','100–1,000 acres','Up to 500 acres']);
+  for(let i=0;i<5;i++){
     const option=options.nth(i);
     await option.click();
     assert.equal(await option.getAttribute('aria-pressed'),'true');
@@ -74,7 +75,11 @@ async function aboutChecks(page){
 async function cropsChecks(page){
  const crops=page.locator('#p-crops');
  assert.equal(await crops.locator('#cropcards .crop').count(),4);
- assert.equal(await crops.locator('#acres .acre').count(),4);
+ assert.equal(await crops.locator('#acres .acre').count(),5);
+ assert.deepEqual(await crops.locator('#acres .acre em').allTextContents(),['50–1,000 acres','100–1,000 acres','100–500 acres','100–1,000 acres','Up to 500 acres']);
+ assert.equal(await crops.locator('#acres .cr-range-note').innerText(),'Negotiable');
+ assert.deepEqual(await crops.locator('.cr-land-label').allTextContents(),['50–1,000 acres','100–1,000 acres','100–500 acres','100–1,000 acres']);
+ assert.ok(await crops.locator('#acres').evaluate(el=>[...el.querySelectorAll('.acre,.acre em,.bar')].every(n=>{const r=n.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1;})));
  assert.equal(await crops.locator('#tl .row').count(),4);
  assert.ok(await crops.evaluate(el=>{const last=el.querySelector('#cr-onions'),acres=el.querySelector('#acres'),tl=el.querySelector('#tl');return Boolean(last.compareDocumentPosition(acres)&Node.DOCUMENT_POSITION_FOLLOWING)&&Boolean(acres.compareDocumentPosition(tl)&Node.DOCUMENT_POSITION_FOLLOWING);}));
  for(const item of await crops.locator('.cr-product').all()){
@@ -207,6 +212,8 @@ async function languageChecks(page){
  await trigger.focus();await trigger.press('ArrowDown');assert.equal(await trigger.getAttribute('aria-expanded'),'true');await page.keyboard.press('End');assert.equal(await page.evaluate(()=>document.activeElement.dataset.language),'ar');await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.activeElement.id),'sf-language-trigger');
  for(const lang of ['zh-CN','fr','es','ar','en']){
    await choose(lang);assert.equal(await page.locator('#ct-title').innerText(),headings[lang]);
+   assert.deepEqual(await page.locator('#p-about .ab-land-option strong').allTextContents(),await page.locator('#p-crops #acres .acre em').allTextContents());
+   assert.deepEqual(await page.locator('#p-about .ab-range-note').allTextContents(),await page.locator('#p-crops .cr-range-note').allTextContents());
    for(const phone of await page.locator('.sf-phone-link').all()){assert.equal(await phone.getAttribute('href'),'tel:+17802324672');assert.equal(await phone.innerText(),'+1 780 232 4672');}
    assert.equal(await page.locator('#nm').getAttribute('placeholder'),placeholders[lang]);
    const current=await page.evaluate(()=>[...document.querySelectorAll('#p-home h1,#p-about h1,#p-crops h1,#p-faq h1,#p-contact h1')].map(el=>el.textContent));
