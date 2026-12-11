@@ -1,8 +1,8 @@
-import {initHome} from './home.js?v=sf101';
-import {initAbout} from './about.js?v=sf101';
-import {initCrops} from './crops.js?v=sf101';
-import {initFaq} from './faq.js?v=sf101';
-import {initContact} from './contact.js?v=sf101';
+import {initHome} from './home.js?v=sf11';
+import {initAbout} from './about.js?v=sf11';
+import {initCrops} from './crops.js?v=sf11';
+import {initFaq} from './faq.js?v=sf11';
+import {initContact} from './contact.js?v=sf11';
 import {initLanguage,tr} from './language.js?v=sf11';
 
 const routes=['home','about','crops','faq','contact'];
