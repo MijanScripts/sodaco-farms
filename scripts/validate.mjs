@@ -94,6 +94,16 @@ for(const name of ['main','language','contact-config','land-allocation',...route
   const check=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
   assert.equal(check.status,0,check.stderr);
 }
+// The locale is module-scoped; every importer must resolve the same module URL.
+const languageImport=source=>source.match(/from ['"](\.\/language\.js(?:\?[^'"]+)?)['"]/)?.[1];
+const sharedLanguage=languageImport(main);
+assert.ok(sharedLanguage,'Main language import is missing');
+for(const name of routes){
+  const source=fs.readFileSync('js/'+name+'.js','utf8');
+  assert.equal(languageImport(source),sharedLanguage,name+' must share the same language module');
+  const moduleImport=main.match(new RegExp("from ['\"]\\./"+name+"\\.js\\?v=([^'\"]+)['\"]"));
+  assert.equal(moduleImport?.[1],sharedLanguage.split('?v=')[1],name+' cache version must match the language module');
+}
 const assets=[...new Set([...combined.matchAll(/(?:src|data-src)="(assets\/images\/[^"]+)"/g)].map(m=>m[1].split('?')[0]))].sort();
 assert.deepEqual(assets,['chili','field','harvest','irrigation','maize','onions','soybean'].map(n=>'assets/images/'+n+'.webp'));
 assert.equal((combined.match(/src="assets\/images\/onions\.webp\?v=sf11"/g)||[]).length,2);
