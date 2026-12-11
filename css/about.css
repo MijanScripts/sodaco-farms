@@ -139,3 +139,13 @@
  #p-about .ab-profile-picture img,#p-about .ab-cap-photo img,#p-about .ab-button,#p-about .ab-land-bar span{transition:none;transform:none}
  #p-about .ab-allocation.sf-wait .ab-land-bar span{transform:none}
 }
+
+/* Independent acreage ranges. */
+#p-about .ab-land-option{grid-template-columns:12px minmax(0,1fr) minmax(0,auto);text-align:start}
+#p-about .ab-land-option strong{white-space:normal;text-align:end;overflow-wrap:anywhere}
+#p-about .ab-range-track{grid-column:2/-1;height:9px;background:var(--line);border-radius:2px;overflow:hidden;direction:ltr}
+#p-about .ab-range-track i{display:block;height:100%;position:relative;isolation:isolate}
+#p-about .ab-range-track i::before{content:'';position:absolute;inset:0;background:var(--bg);opacity:.64}
+#p-about .ab-range-track b{position:relative;display:block;height:100%}
+#p-about .ab-range-note{grid-column:2/-1;font-size:12px;color:var(--ab-muted)}
+#p-about .ab-range-legend{margin-top:14px}

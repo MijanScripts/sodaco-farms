@@ -136,3 +136,10 @@
  #p-crops .cr-photo img,#p-crops .cr-export-photo img,#p-crops .cr-button,#p-crops .acre .bar i{transition:none;transform:none}
  #p-crops .cr-land-panel.sf-wait .bar i{transform:none}
 }
+
+#p-crops .acre em{white-space:normal;text-align:end;overflow-wrap:anywhere}
+#p-crops .acre .bar{direction:ltr}
+#p-crops .acre .bar i{position:relative;isolation:isolate}
+#p-crops .acre .bar i::before{content:'';position:absolute;inset:0;background:var(--bg);opacity:.64}
+#p-crops .acre .bar b{display:block;position:relative;height:100%}
+#p-crops .cr-range-note{grid-column:1/-1;font-size:12px}

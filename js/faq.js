@@ -9,7 +9,7 @@ export function initFaq(){
     ]],
     ['production','Production & supply',[
       ['How long from signing to first delivery?','Indicative lead times are about 5 months for maize, soybean and chili, and about 7 months for onions. Onion production is planned around the November to January transplanting window. Later contracts may be supplied from available stored onions or scheduled for the next dry-season planting, subject to agreement.'],
-      ['Which crops do you grow?','Chili (fresh and dried) on 2,000 acres, maize and soybean in rotation on a shared 1,750-acre block, and onions on 1,000 acres. Other crops can be considered on a case-by-case basis.'],
+      ['Which crops do you grow?','Chili (fresh and dried): 50–1,000 acres; maize: 100–1,000 acres; soybean: 100–500 acres; onions: 100–1,000 acres. Other crops: up to 500 acres, negotiable.'],
       ['Can you supply all year round?','Irrigation supports dry-season cultivation, staggered chili planting and storage of grain and onions help align delivery with buyer schedules rather than only the harvest. Supply depends on crop availability, seasonal conditions and contract terms.']
     ]],
     ['pricing','Pricing & finance',[

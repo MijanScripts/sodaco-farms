@@ -47,22 +47,23 @@
       <div class="sf-reveal">
         <span class="ab-kicker">03 / Our estate</span>
         <h2>Land allocated with purpose.</h2>
-        <p>Our estate allocation balances dedicated crops, rotational production and supporting infrastructure.</p>
+        <p>Crop acreage is flexible and planned around buyer requirements.</p>
         <div class="ab-estate-total"><strong>5,000</strong><span>acres of agricultural estate</span></div>
-        <p>Maize and soybean share the same rotation block. The remaining land supports chili, onions and infrastructure.</p>
+        <p>Land allocations are subject to production planning and agreed commercial terms.</p>
         <a class="ab-link" href="#crops">View crop specifications <span aria-hidden="true">↗</span></a>
       </div>
       <div class="ab-allocation sf-reveal" aria-labelledby="ab-allocation-title">
         <h3 id="ab-allocation-title">Estate land allocation</h3>
-        <p class="ab-small">Select a crop or infrastructure to explore its allocation.</p>
-        <div class="ab-land-bar" aria-hidden="true"><span style="--share:40;--segment:#c62a1f"></span><span style="--share:35;--segment:#d9a329"></span><span style="--share:20;--segment:#8e3b8f"></span><span style="--share:5;--segment:#7c8a82"></span></div>
+        <p class="ab-small">Select a crop to explore its acreage range.</p>
         <div class="ab-land-options" role="group" aria-label="Land allocation categories">
-          <button class="ab-land-option" type="button" aria-pressed="true" aria-controls="ab-land-detail" data-name="Chili pepper" data-detail="Dedicated to fresh and dried chili, our main export crop." style="--segment:#c62a1f"><span class="ab-dot"></span><span>Chili pepper</span><strong>2,000 ac</strong><span class="ab-percent">40%</span></button>
-          <button class="ab-land-option" type="button" aria-pressed="false" aria-controls="ab-land-detail" data-name="Maize and soybean" data-detail="A shared rotation block for grain and oilseed production." style="--segment:#d9a329"><span class="ab-dot"></span><span>Maize &amp; soybean</span><strong>1,750 ac</strong><span class="ab-percent">35%</span></button>
-          <button class="ab-land-option" type="button" aria-pressed="false" aria-controls="ab-land-detail" data-name="Onions" data-detail="Dedicated land for red or yellow onion production." style="--segment:#8e3b8f"><span class="ab-dot"></span><span>Onions</span><strong>1,000 ac</strong><span class="ab-percent">20%</span></button>
-          <button class="ab-land-option" type="button" aria-pressed="false" aria-controls="ab-land-detail" data-name="Infrastructure" data-detail="Land allocated to infrastructure supporting agricultural operations." style="--segment:#7c8a82"><span class="ab-dot"></span><span>Infrastructure</span><strong>250 ac</strong><span class="ab-percent">5%</span></button>
+          <button class="ab-land-option" type="button" aria-pressed="true" aria-controls="ab-land-detail" data-name="Chili pepper" data-detail="Fresh and dried chili for export." data-min="50" data-max="1000" style="--segment:#c62a1f"><span class="ab-dot"></span><span>Chili pepper</span><strong>50–1,000 acres</strong><span class="ab-range-track" aria-hidden="true"><i style="width:100%;background:#c62a1f"><b style="width:5%;background:#c62a1f"></b></i></span></button>
+          <button class="ab-land-option" type="button" aria-pressed="false" aria-controls="ab-land-detail" data-name="Maize" data-detail="Grain production with flexible acreage." data-min="100" data-max="1000" style="--segment:#d9a329"><span class="ab-dot"></span><span>Maize</span><strong>100–1,000 acres</strong><span class="ab-range-track" aria-hidden="true"><i style="width:100%;background:#d9a329"><b style="width:10%;background:#d9a329"></b></i></span></button>
+          <button class="ab-land-option" type="button" aria-pressed="false" aria-controls="ab-land-detail" data-name="Soya (Soybean)" data-detail="Oilseed production with flexible acreage." data-min="100" data-max="500" style="--segment:#679348"><span class="ab-dot"></span><span>Soya (Soybean)</span><strong>100–500 acres</strong><span class="ab-range-track" aria-hidden="true"><i style="width:50%;background:#679348"><b style="width:20%;background:#679348"></b></i></span></button>
+          <button class="ab-land-option" type="button" aria-pressed="false" aria-controls="ab-land-detail" data-name="Onions" data-detail="Red or yellow onion production with flexible acreage." data-min="100" data-max="1000" style="--segment:#8e3b8f"><span class="ab-dot"></span><span>Onions</span><strong>100–1,000 acres</strong><span class="ab-range-track" aria-hidden="true"><i style="width:100%;background:#8e3b8f"><b style="width:10%;background:#8e3b8f"></b></i></span></button>
+          <button class="ab-land-option" type="button" aria-pressed="false" aria-controls="ab-land-detail" data-name="Others" data-detail="Other crops may be grown on up to 500 acres, negotiable." data-min="" data-max="500" style="--segment:#7c8a82"><span class="ab-dot"></span><span>Others</span><strong>Up to 500 acres</strong><span class="ab-range-track" aria-hidden="true"><i style="width:50%;background:#7c8a82"><b style="width:0%;background:#7c8a82"></b></i></span><span class="ab-range-note">Negotiable</span></button>
         </div>
-        <div id="ab-land-detail" class="ab-land-detail" aria-live="polite" aria-atomic="true"><strong id="ab-land-name">Chili pepper</strong><p id="ab-land-description">Dedicated to fresh and dried chili, our main export crop.</p></div>
+        <p class="ab-small ab-range-legend">Bar scale: 0–1,000 acres. Solid colour indicates the minimum; lighter colour extends to the maximum.</p>
+        <div id="ab-land-detail" class="ab-land-detail" aria-live="polite" aria-atomic="true"><strong id="ab-land-name">Chili pepper</strong><p id="ab-land-description">Fresh and dried chili for export.</p></div>
       </div>
     </div>
   </section>
@@ -92,7 +93,7 @@
   <section class="ab-section ab-responsibility">
     <div class="wrap ab-responsibility-grid">
       <div class="sf-reveal"><span class="ab-kicker">06 / Responsible agriculture</span><h2>Planning for the long term.</h2><p>Our objectives include efficient use of water, appropriate crop rotation, responsible management of land and traceable production.</p><p>These principles guide our approach to cultivation and resource management as we build lasting commercial relationships.</p></div>
-      <div class="ab-responsibility-list sf-reveal"><div><strong>Water stewardship</strong><p>Plan irrigation around crop needs.</p></div><div><strong>Crop rotation</strong><p>Use the shared maize and soybean rotation block.</p></div><div><strong>Traceable production</strong><p>Maintain links between lots and production inputs.</p></div></div>
+      <div class="ab-responsibility-list sf-reveal"><div><strong>Water stewardship</strong><p>Plan irrigation around crop needs.</p></div><div><strong>Crop rotation</strong><p>Plan crop rotation according to production needs.</p></div><div><strong>Traceable production</strong><p>Maintain links between lots and production inputs.</p></div></div>
     </div>
   </section>
   <section class="ab-section">
