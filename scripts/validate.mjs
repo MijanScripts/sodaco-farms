@@ -94,8 +94,10 @@ for(const name of ['main','language','contact-config','land-allocation',...route
   const check=spawnSync(process.execPath,['--check',path],{encoding:'utf8'});
   assert.equal(check.status,0,check.stderr);
 }
-const assets=[...new Set([...combined.matchAll(/(?:src|data-src)="(assets\/images\/[^"]+)"/g)].map(m=>m[1]))].sort();
+const assets=[...new Set([...combined.matchAll(/(?:src|data-src)="(assets\/images\/[^"]+)"/g)].map(m=>m[1].split('?')[0]))].sort();
 assert.deepEqual(assets,['chili','field','harvest','irrigation','maize','onions','soybean'].map(n=>'assets/images/'+n+'.webp'));
+assert.equal((combined.match(/src="assets\/images\/onions\.webp\?v=sf11"/g)||[]).length,2);
+assert.doesNotMatch(combined,/OnionsOnField\.jpg|Bobjgalindo/);
 assert.doesNotMatch(combined,/(?:src|data-src)="https:\/\/upload\.wikimedia\.org/);
 let bytes=0;
 for(const path of assets){
