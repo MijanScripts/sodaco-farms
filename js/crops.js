@@ -1,4 +1,4 @@
-import {tr} from './language.js?v=sf101';
+import {tr} from './language.js?v=sf11';
 import {LAND_RANGES,LAND_SCALE} from './land-allocation.js?v=sf101';
 /* SF.5 — Production estimates, interactive calendar and crop enquiries. */
 export function initCrops(){
