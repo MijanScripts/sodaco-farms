@@ -1,11 +1,11 @@
 /* SF.8 — Local translations, immutable English sources and accessible header control. */
 import common from './i18n/common.js?v=sf8';
 import home from './i18n/home.js?v=sf8';
-import about from './i18n/about.js?v=sf8';
-import crops from './i18n/crops.js?v=sf8';
-import faq from './i18n/faq.js?v=sf8';
+import about from './i18n/about.js?v=sf101';
+import crops from './i18n/crops.js?v=sf101';
+import faq from './i18n/faq.js?v=sf101';
 import contact from './i18n/contact.js?v=sf86';
-import dynamic from './i18n/dynamic.js?v=sf8';
+import dynamic from './i18n/dynamic.js?v=sf101';
 export const languages=['en','zh-CN','fr','es','ar'];
 const catalogue=Object.assign(Object.create(null),common,home,about,crops,faq,contact,dynamic);
 const storageKey='sodaco-language';

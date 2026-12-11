@@ -1,4 +1,3 @@
-// Columns: Simplified Chinese, French, Spanish, Arabic.
 export default {
   "Our crop portfolio · Liberia": [
     "我们的作物组合 · 利比里亚",
@@ -47,12 +46,6 @@ export default {
     "01 / Culture phare d'exportation",
     "01 / Principal cultivo de exportación",
     "01 / محصول التصدير الرئيسي"
-  ],
-  "2,000 acres": [
-    "2,000 英亩",
-    "2 000 acres",
-    "2.000 acres",
-    "2,000 أكر"
   ],
   "Dried whole chili (stem-on or stemless) and fresh chili.": [
     "整颗干辣椒（带柄或去柄）和鲜辣椒。",
@@ -108,12 +101,6 @@ export default {
     "02 / Cereales comerciales",
     "02 / الحبوب التجارية"
   ],
-  "1,750-acre rotation with soybean": [
-    "与大豆共用 1,750 英亩轮作区",
-    "1 750 acres en rotation avec le soja",
-    "1.750 acres en rotación con soja",
-    "1,750 أكرًا بالتناوب مع فول الصويا"
-  ],
   "Grain for feed mills, traders and food processors.": [
     "供饲料厂、贸易商和食品加工商使用的谷物。",
     "Céréales pour fabricants d'aliments pour animaux, négociants et transformateurs alimentaires.",
@@ -150,12 +137,6 @@ export default {
     "03 / Producción de oleaginosas",
     "03 / إنتاج البذور الزيتية"
   ],
-  "Shared maize and soybean rotation block": [
-    "玉米和大豆共用轮作区",
-    "Parcelle commune de rotation maïs-soja",
-    "Bloque compartido de rotación de maíz y soja",
-    "مساحة تناوب مشتركة للذرة وفول الصويا"
-  ],
   "Grain for feed and oil processors.": [
     "供饲料和油脂加工商使用的谷物。",
     "Grains pour fabricants d'aliments pour animaux et huileries.",
@@ -191,12 +172,6 @@ export default {
     "04 / Production de saison sèche",
     "04 / Producción en estación seca",
     "04 / الإنتاج في موسم الجفاف"
-  ],
-  "1,000 acres": [
-    "1,000 英亩",
-    "1 000 acres",
-    "1.000 acres",
-    "1,000 أكر"
   ],
   "Red or yellow bulbs, grown as a dry-season crop.": [
     "红色或黄色洋葱球茎，作为旱季作物种植。",
@@ -246,29 +221,11 @@ export default {
     "Capacidad de producción planificada por cultivo.",
     "طاقة إنتاجية مخططة حسب المحصول."
   ],
-  "Dedicated crop areas and a shared maize and soybean rotation block support our production model.": [
-    "专用作物区及玉米和大豆共用轮作区支持我们的生产模式。",
-    "Les surfaces dédiées et la parcelle commune de rotation maïs-soja soutiennent notre modèle de production.",
-    "Las áreas dedicadas y el bloque compartido de rotación de maíz y soja respaldan nuestro modelo de producción.",
-    "تدعم المساحات المخصصة للمحاصيل ومساحة التناوب المشتركة للذرة وفول الصويا نموذج إنتاجنا."
-  ],
-  "Maize and soybean use the same 1,750-acre rotation block, not separate land allocations.": [
-    "玉米和大豆共用同一 1,750 英亩轮作区，并非各自独立用地。",
-    "Le maïs et le soja utilisent la même parcelle de rotation de 1 750 acres, et non deux surfaces distinctes.",
-    "El maíz y la soja utilizan el mismo bloque de rotación de 1.750 acres, no superficies separadas.",
-    "تستخدم الذرة وفول الصويا مساحة تناوب واحدة قدرها 1,750 أكرًا وليست مساحتين منفصلتين."
-  ],
   "Estate allocation": [
     "园区用地分配",
     "Répartition du domaine",
     "Distribución de la finca",
     "توزيع المزرعة"
-  ],
-  "Allocation based on the existing estate plan.": [
-    "根据现有园区规划分配。",
-    "Répartition selon le plan actuel du domaine.",
-    "Distribución según el plan actual de la finca.",
-    "التوزيع وفق المخطط الحالي للمزرعة."
   ],
   "03 / Production calendar": [
     "03 / 生产日历",
