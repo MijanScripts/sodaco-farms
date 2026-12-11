@@ -1,4 +1,4 @@
-import {tr} from './language.js?v=sf101';
+import {tr} from './language.js?v=sf11';
 /* About Us — interactive estate allocation. */
 export function initAbout(){
   const page=document.getElementById('p-about');
