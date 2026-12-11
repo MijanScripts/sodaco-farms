@@ -492,6 +492,12 @@ export default {
     "Consultar un contrato",
     "ناقش عقدًا"
   ],
+  "Onion harvest photograph — supplied for this website; source and licence pending confirmation.": [
+    "洋葱收获照片——为本网站提供；来源和使用许可有待确认。",
+    "Photographie de la récolte des oignons — fournie pour ce site ; source et licence à confirmer.",
+    "Fotografía de la cosecha de cebollas — facilitada para este sitio; fuente y licencia pendientes de confirmación.",
+    "صورة حصاد البصل — مقدمة لهذا الموقع؛ المصدر والترخيص بانتظار التأكيد."
+  ],
   "Illustrative photography & credits": [
     "示意图片及版权信息",
     "Photographies illustratives et crédits",
