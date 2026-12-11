@@ -407,11 +407,11 @@ export default {
     "Soja, imagen ilustrativa",
     "صورة توضيحية لفول الصويا"
   ],
-  "Illustrative onions produce": [
-    "洋葱产品示意图",
-    "Oignons, image illustrative",
-    "Cebollas, imagen ilustrativa",
-    "صورة توضيحية للبصل"
+  "Illustrative onion harvest with workers and bags of red onions": [
+    "工人和成袋红洋葱的收获场景示意图",
+    "Récolte illustrative d’oignons avec des ouvriers et des sacs d’oignons rouges",
+    "Cosecha ilustrativa de cebollas con trabajadores y sacos de cebollas rojas",
+    "صورة توضيحية لحصاد البصل مع عمال وأكياس من البصل الأحمر"
   ],
   "Choose a crop production schedule": [
     "选择作物生产计划",
